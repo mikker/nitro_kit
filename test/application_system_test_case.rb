@@ -3,6 +3,25 @@ require "capybara/rails"
 require "selenium/webdriver"
 require_relative "system/support/browser_helpers"
 
+# Chrome 158 rejects Capybara 3.40's wildcard `Storage.clearDataForOrigin(origin: "*")`
+# when resetting sessions. Clear cookies and the app origin's storage instead, so
+# tests that persist preferences in localStorage still start clean.
+module ChromeWildcardStorageClearFallback
+  private
+    def execute_cdp(cmd, params = {})
+      super
+    rescue Selenium::WebDriver::Error::InvalidArgumentError
+      raise unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+      super("Network.clearBrowserCookies")
+      if (origin = Capybara.current_session.server&.base_url)
+        super(cmd, params.merge(origin: origin))
+      end
+    end
+end
+
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeWildcardStorageClearFallback)
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   include BrowserHelpers
 
