@@ -525,7 +525,50 @@ class InstallationTest < ActiveSupport::TestCase
     end
   end
 
-  test "doctor recognizes explicit Stimulus registration used by bundlers" do
+  test "doctor passes Stimulus loader check for importmap setup" do
+    Dir.mktmpdir do |directory|
+      root = Pathname.new(directory)
+      write_file(root, "config/importmap.rb", <<~RUBY)
+        pin "application"
+        pin "@hotwired/stimulus", to: "stimulus.min.js"
+        pin "@hotwired/stimulus-loading", to: "stimulus-loading.js"
+        pin_all_from "app/javascript/controllers", under: "controllers"
+      RUBY
+      write_file(root, "app/javascript/controllers/index.js", <<~JAVASCRIPT)
+        import { application } from "controllers/application"
+        import { eagerLoadControllersFrom } from "@hotwired/stimulus-loading"
+        eagerLoadControllersFrom("controllers", application)
+      JAVASCRIPT
+
+      check = NitroKit::Installation.new(root).checks.index_by(&:label).fetch("Stimulus loader")
+
+      assert_equal :pass, check.status
+      assert_includes check.detail, "importmap controller loading"
+    end
+  end
+
+  test "doctor passes Stimulus loader check for the documented esbuild setup" do
+    Dir.mktmpdir do |directory|
+      root = Pathname.new(directory)
+      esbuild_doc = NitroKit::Installation::ROOT.join("docs/rails_integration.md").read
+      nitro_kit_js = esbuild_doc[/```js\n(\/\/ app\/javascript\/controllers\/nitro_kit\.js\n.*?)```/m, 1]
+      refute_nil nitro_kit_js, "expected documented app/javascript/controllers/nitro_kit.js snippet in docs/rails_integration.md"
+
+      write_file(root, "app/javascript/controllers/index.js", <<~JAVASCRIPT)
+        import { application } from "./application"
+        import HelloController from "./hello_controller"
+        application.register("hello", HelloController)
+      JAVASCRIPT
+      write_file(root, "app/javascript/controllers/nitro_kit.js", nitro_kit_js)
+
+      check = NitroKit::Installation.new(root).checks.index_by(&:label).fetch("Stimulus loader")
+
+      assert_equal :pass, check.status
+      assert_includes check.detail, "explicit Nitro Kit controller registration covers all"
+    end
+  end
+
+  test "doctor fails Stimulus loader check for a jsbundling app with Stimulus but no Nitro registrations" do
     Dir.mktmpdir do |directory|
       root = Pathname.new(directory)
       write_file(root, "app/javascript/controllers/index.js", <<~JAVASCRIPT)
@@ -537,8 +580,60 @@ class InstallationTest < ActiveSupport::TestCase
 
       check = NitroKit::Installation.new(root).checks.index_by(&:label).fetch("Stimulus loader")
 
-      assert_equal :pass, check.status
-      assert_equal "explicit controller registration is configured", check.detail
+      assert_equal :fail, check.status
+      assert_includes check.detail, "no Nitro Kit controllers are registered"
+      assert_includes check.detail, "nk--dialog"
+      assert_includes check.detail, "nk--dropdown"
+    end
+  end
+
+  test "doctor fails Stimulus loader check when explicit Nitro registrations are incomplete" do
+    Dir.mktmpdir do |directory|
+      root = Pathname.new(directory)
+      write_file(root, "app/javascript/controllers/nitro_kit.js", <<~JAVASCRIPT)
+        import { application } from "./application"
+        import DialogController from "controllers/nk/dialog_controller"
+        import DropdownController from "controllers/nk/dropdown_controller"
+
+        application.register("nk--dialog", DialogController)
+        application.register("nk--dropdown", DropdownController)
+      JAVASCRIPT
+
+      check = NitroKit::Installation.new(root).checks.index_by(&:label).fetch("Stimulus loader")
+
+      assert_equal :fail, check.status
+      assert_includes check.detail, "missing:"
+      assert_includes check.detail, "nk--tabs"
+      refute_includes check.detail, "nk--dialog"
+      refute_includes check.detail, "nk--dropdown"
+    end
+  end
+
+  test "doctor reports unverified when Stimulus loader cannot be determined" do
+    Dir.mktmpdir do |directory|
+      root = Pathname.new(directory)
+      write_file(root, "app/javascript/application.js", "import '@hotwired/turbo-rails'\n")
+
+      check = NitroKit::Installation.new(root).checks.index_by(&:label).fetch("Stimulus loader")
+
+      assert_equal :unverified, check.status
+      assert_includes check.detail, "could not verify Nitro Kit Stimulus controller registration"
+    end
+  end
+
+  test "doctor reports unverified when eagerLoadControllersFrom is present without config/importmap.rb" do
+    Dir.mktmpdir do |directory|
+      root = Pathname.new(directory)
+      write_file(root, "app/javascript/controllers/index.js", <<~JAVASCRIPT)
+        import { application } from "controllers/application"
+        import { eagerLoadControllersFrom } from "@hotwired/stimulus-loading"
+        eagerLoadControllersFrom("controllers", application)
+      JAVASCRIPT
+
+      check = NitroKit::Installation.new(root).checks.index_by(&:label).fetch("Stimulus loader")
+
+      assert_equal :unverified, check.status
+      assert_includes check.detail, "config/importmap.rb is absent"
     end
   end
 

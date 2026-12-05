@@ -300,18 +300,73 @@ module NitroKit
       end
 
       def stimulus_loader_check
-        javascript = application_root.glob("app/javascript/**/*.{js,ts}").select(&:file?).map(&:read)
-        loader = if javascript.any? { _1.include?("eagerLoadControllersFrom") }
-          "eager controller loading"
-        elsif javascript.any? { _1.match?(/\bapplication\.register\s*\(/) }
-          "explicit controller registration"
+        label = "Stimulus loader"
+        files = application_root.glob("app/javascript/**/*.{js,ts}").select(&:file?)
+        sources = files.map(&:read)
+        importmap = application_root.join("config/importmap.rb").file?
+
+        if sources.any? { _1.match?(/\b(?:eager|lazy)LoadControllersFrom\s*\(\s*["']controllers["']/) }
+          if importmap
+            return Check.new(
+              status: :pass,
+              label:,
+              detail: "importmap controller loading is configured (Nitro Kit engine pins controllers/nk/*)"
+            )
+          end
+
+          return Check.new(
+            status: :unverified,
+            label:,
+            detail: "importmap-style controller loading is configured, but config/importmap.rb is absent; check by hand that Nitro Kit controllers (nk--*) are registered"
+          )
+        end
+
+        registered = registered_nitro_controllers(sources)
+        if registered.any?
+          missing = nitro_controller_identifiers - registered
+          if missing.empty?
+            return Check.new(
+              status: :pass,
+              label:,
+              detail: "explicit Nitro Kit controller registration covers all #{nitro_controller_identifiers.size} controllers"
+            )
+          end
+
+          return Check.new(
+            status: :fail,
+            label:,
+            detail: "explicit Nitro Kit controller registration is missing: #{missing.join(', ')}"
+          )
+        end
+
+        if sources.any? { _1.match?(/\bapplication\.register\s*\(/) }
+          return Check.new(
+            status: :fail,
+            label:,
+            detail: "Stimulus registers controllers explicitly, but no Nitro Kit controllers are registered; missing: #{nitro_controller_identifiers.join(', ')}"
+          )
         end
 
         Check.new(
-          status: loader ? :pass : :unverified,
-          label: "Stimulus loader",
-          detail: loader ? "#{loader} is configured" : "no eagerLoadControllersFrom or application.register call found; check by hand that the application registers its Stimulus controllers"
+          status: :unverified,
+          label:,
+          detail: "could not verify Nitro Kit Stimulus controller registration; check by hand that controllers/nk/* (#{nitro_controller_identifiers.size} controllers) are registered"
         )
+      end
+
+      def nitro_controller_identifiers
+        @nitro_controller_identifiers ||= ROOT.glob("app/javascript/controllers/nk/**/*_controller.js").sort.map do |path|
+          path.relative_path_from(ROOT.join("app/javascript/controllers")).to_s
+            .delete_suffix("_controller.js")
+            .tr("_", "-")
+            .gsub("/", "--")
+        end
+      end
+
+      def registered_nitro_controllers(sources)
+        sources.flat_map do |source|
+          source.scan(/\bapplication\.register\s*\(\s*["'](nk--[a-z0-9-]+)["']/).flatten
+        end.uniq.sort
       end
 
       def stylesheet_setup_check
