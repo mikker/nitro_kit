@@ -341,14 +341,14 @@ module Gallery
     def render_operational_details
       section(
         aria: { labelledby: "customizer-details-title" },
-        data: { gallery: "customizer-pro" }
+        data: { gallery: "customizer-details" }
       ) do
         header do
           h2(id: "customizer-details-title") { "Operational details" }
           p { "Media, key-value records, and uploads follow the same theme tokens." }
         end
 
-        div(data: { gallery: "customizer-pro-grid" }) do
+        div(data: { gallery: "customizer-details-grid" }) do
           render_details_card
           render_upload_card
         end
@@ -561,30 +561,7 @@ module Gallery
         end
         div(data: { gallery: "customizer-options" }) do
           %i[light dark system].each do |appearance|
-            render NitroKit::RadioButton.new(
-              id: "customizer-appearance-#{appearance}",
-              name: "appearance",
-              value: appearance,
-              checked: appearance == :system,
-              required: true,
-              size: :lg,
-              data: {
-                gallery: "customizer-option",
-                gallery_option_kind: "appearance",
-                gallery_option: appearance
-              },
-              control_aria: { describedby: "customizer-appearance-description" }
-            ) do
-              span(
-                aria: { hidden: "true" },
-                data: {
-                  gallery: "customizer-swatch",
-                  gallery_swatch_kind: "appearance",
-                  gallery_swatch: appearance
-                }
-              )
-              span { appearance.to_s.humanize }
-            end
+            control_option("appearance", appearance, selected: appearance == :system)
           end
         end
       end

@@ -109,10 +109,6 @@ module Gallery
         gallery_composition_path(slug: "pricing", state: "monthly")
       end
 
-      def features_path
-        gallery_composition_path(slug: "features", state: "overview")
-      end
-
       def section_title = "Product landing page"
       def section_description = "Default, announcement, customer proof, long-content, and narrow public states."
 

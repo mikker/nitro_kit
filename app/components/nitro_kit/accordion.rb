@@ -44,7 +44,7 @@ module NitroKit
       ensure_collecting!
 
       key = normalize_identity(key, name: "accordion item key")
-      title = validate_title!(title)
+      title = validate_text!("Accordion item title", title)
       expanded = validate_boolean!(:expanded, expanded)
       raise ArgumentError, "Accordion item #{key.inspect} requires content" unless content
       raise ArgumentError, "Duplicate accordion item key #{key.inspect}" if @items.any? { |item| item.key == key }
@@ -121,18 +121,6 @@ module NitroKit
       return if @collecting
 
       raise ArgumentError, "Accordion items must be declared inside the render block"
-    end
-
-    def validate_title!(title)
-      return title if title.is_a?(String) && title.present?
-
-      raise ArgumentError, "Accordion item title must be a non-blank String"
-    end
-
-    def validate_boolean!(name, value)
-      return value if value == true || value == false
-
-      raise ArgumentError, "Accordion #{name} must be true or false"
     end
   end
 end

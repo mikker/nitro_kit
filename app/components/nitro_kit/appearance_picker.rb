@@ -22,7 +22,7 @@ module NitroKit
       desperately_need_a_class: nil
     )
       @identifier = validate_id!("AppearancePicker id", id)
-      @label = validate_label!(label)
+      @label = validate_text!("AppearancePicker label", label)
       @label_visible = validate_boolean!(:label_visible, label_visible)
       @presentation = validate_choice!(:presentation, presentation, PRESENTATIONS)
       @preference = validate_choice!(:preference, preference, PREFERENCES)
@@ -144,12 +144,6 @@ module NitroKit
 
     def option_id(preference)
       "#{identifier}-#{preference}"
-    end
-
-    def validate_label!(value)
-      return value if value.is_a?(String) && value.present?
-
-      raise ArgumentError, "AppearancePicker label must be a non-blank String"
     end
   end
 end

@@ -23,12 +23,12 @@ module NitroKit
     )
       @record = record
       @route_base = route_base
-      @caption = caption.nil? ? nil : validate_text!("caption", caption)
-      @empty_text = validate_text!("empty_text", empty_text || I18n.t("nitro_kit.details_table.empty"))
+      @caption = caption.nil? ? nil : validate_text!("DetailsTable caption", caption)
+      @empty_text = validate_text!("DetailsTable empty_text", empty_text || I18n.t("nitro_kit.details_table.empty"))
       @boolean_labels = validate_boolean_labels!(boolean_labels || default_boolean_labels)
       @fields = []
       @table = Table.new(
-        table_aria: label.nil? ? {} : { label: validate_text!("label", label) }
+        table_aria: label.nil? ? {} : { label: validate_text!("DetailsTable label", label) }
       )
 
       super(
@@ -70,7 +70,7 @@ module NitroKit
       if @fields.any? { |field| field.attribute.to_s == attribute.to_s }
         raise ArgumentError, "DetailsTable field keys must be unique: #{attribute.inspect}"
       end
-      label = label.nil? ? attribute.to_s.humanize : validate_text!("field label", label)
+      label = label.nil? ? attribute.to_s.humanize : validate_text!("DetailsTable field label", label)
       resolved_value = value.equal?(UNSET) ? resolve_attribute(attribute) : value
 
       @fields << Field.new(attribute:, label:, value: resolved_value, content:)
@@ -215,12 +215,6 @@ module NitroKit
       raise ArgumentError, "DetailsTable field attribute must be a Symbol or non-blank String"
     end
 
-    def validate_text!(name, value)
-      return value if value.is_a?(String) && !value.strip.empty?
-
-      raise ArgumentError, "DetailsTable #{name} must be a non-blank String"
-    end
-
     def default_boolean_labels
       {
         true => I18n.t("nitro_kit.details_table.boolean_true"),
@@ -233,7 +227,7 @@ module NitroKit
         raise ArgumentError, "DetailsTable boolean_labels must be a Hash with true and false keys"
       end
 
-      labels.each { |key, value| validate_text!("boolean_labels[#{key}]", value) }
+      labels.each { |key, value| validate_text!("DetailsTable boolean_labels[#{key}]", value) }
       labels
     end
   end

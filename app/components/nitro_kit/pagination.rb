@@ -19,7 +19,7 @@ module NitroKit
       data: {},
       desperately_need_a_class: nil
     )
-      validate_label!(label, name: "label")
+      validate_text!("Pagination label", label)
       validate_aria!(aria, reserved: %w[label])
       validate_pagy!(pagy, page_url:)
       @pagy = pagy
@@ -136,7 +136,7 @@ module NitroKit
     end
 
     def ellipsis(label: I18n.t("nitro_kit.pagination.ellipsis"))
-      validate_label!(label, name: "ellipsis label")
+      validate_text!("Pagination ellipsis label", label)
 
       append(Item.new(kind: :ellipsis, button: nil, current_page: nil, content: nil, current: false, label:))
     end
@@ -352,12 +352,6 @@ module NitroKit
       return if content || icon || (!text.nil? && !text.to_s.strip.empty?)
 
       raise ArgumentError, "Pagination #{name} is required"
-    end
-
-    def validate_label!(label, name:)
-      return if label.is_a?(String) && !label.strip.empty?
-
-      raise ArgumentError, "Pagination #{name} must be a non-blank String"
     end
 
     # An omitted label falls back to the default text, unless a content block

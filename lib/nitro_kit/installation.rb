@@ -391,7 +391,7 @@ module NitroKit
         location = relative(layout_path)
 
         if analysis.uninspectable.any?
-          defects = analysis.defects + visible_stylesheet_defects(analysis, expected, assets)
+          defects = analysis.defects + visible_stylesheet_defects(expected, assets)
           if defects.any?
             return Check.new(
               status: :fail,
@@ -418,13 +418,7 @@ module NitroKit
           errors << "remove duplicate stylesheet #{stylesheet.inspect}" if count > 1
         end
 
-        if assets.include?("nitro_kit-tailwind-v4")
-          errors << "remove stylesheet \"nitro_kit-tailwind-v4\"; nitro_kit now includes the Tailwind v4 layer order and theme aliases"
-        end
-
-        if tailwind_bundles_nitro_kit? && assets.include?("nitro_kit")
-          errors << "remove stylesheet \"nitro_kit\"; #{TAILWIND_ENTRY} already bundles it"
-        end
+        errors.concat(obsolete_stylesheet_defects(assets))
 
         bootstrap = analysis.bootstraps.first
         first_stylesheet = analysis.stylesheets.first
@@ -446,7 +440,14 @@ module NitroKit
 
       # Order problems Doctor can still prove from the static calls it found in
       # a head it could not fully inspect.
-      def visible_stylesheet_defects(analysis, expected, assets)
+      def visible_stylesheet_defects(expected, assets)
+        defects = obsolete_stylesheet_defects(assets)
+        visible = assets.uniq - [ "nitro_kit-tailwind-v4" ]
+        defects << "reorder the visible stylesheets to #{setup_sequence(expected)}" unless visible == expected.select { visible.include?(_1) }
+        defects
+      end
+
+      def obsolete_stylesheet_defects(assets)
         defects = []
         if assets.include?("nitro_kit-tailwind-v4")
           defects << "remove stylesheet \"nitro_kit-tailwind-v4\"; nitro_kit now includes the Tailwind v4 layer order and theme aliases"
@@ -454,8 +455,6 @@ module NitroKit
         if tailwind_bundles_nitro_kit? && assets.include?("nitro_kit")
           defects << "remove stylesheet \"nitro_kit\"; #{TAILWIND_ENTRY} already bundles it"
         end
-        visible = assets.uniq - [ "nitro_kit-tailwind-v4" ]
-        defects << "reorder the visible stylesheets to #{setup_sequence(expected)}" unless visible == expected.select { visible.include?(_1) }
         defects
       end
 

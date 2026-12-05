@@ -300,18 +300,6 @@ module NitroKit
       raise ArgumentError, "AppNavigation #{location} accepts declarations, not rendered content"
     end
 
-    def validate_text!(name, value)
-      return value if value.is_a?(String) && !value.strip.empty?
-
-      raise ArgumentError, "#{name} must be a non-blank String"
-    end
-
-    def validate_optional_text!(name, value)
-      return if value.nil?
-
-      validate_text!(name, value)
-    end
-
     def item_icon(value, name: :icon)
       return if value.nil?
       unless (value.is_a?(String) || value.is_a?(Symbol)) && !value.to_s.strip.empty?

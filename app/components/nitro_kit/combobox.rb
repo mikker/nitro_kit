@@ -186,11 +186,11 @@ module NitroKit
       desperately_need_a_class: nil
     )
       @identifier = validate_id!("Combobox id", id)
-      @src = validate_optional_text!(:src, src)
+      @src = validate_optional_text!("Combobox src", src)
       @multiple = validate_boolean!(:multiple, multiple)
       @name = submitted_name(validate_text!("Combobox name", name))
       @label = visible_label(label)
-      @placeholder = validate_optional_text!(:placeholder, placeholder)
+      @placeholder = validate_optional_text!("Combobox placeholder", placeholder)
       @include_blank = validate_blank_option!(include_blank)
       @placement = validate_choice!(:placement, placement, PLACEMENTS)
       @required = validate_boolean!(:required, required)
@@ -639,13 +639,6 @@ module NitroKit
       return value if value.is_a?(String) && value.present?
 
       raise ArgumentError, "Combobox label must be a non-blank String or false"
-    end
-
-    def validate_optional_text!(name, value)
-      return if value.nil?
-      return value if value.is_a?(String) && value.present?
-
-      raise ArgumentError, "Combobox #{name} must be a non-blank String or nil"
     end
 
     def validate_blank_option!(value)

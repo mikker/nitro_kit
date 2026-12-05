@@ -89,6 +89,48 @@ module Gallery
         attribute == :accent ? accent_from(value) : value.to_sym
       end
 
+      def accent_tokens(family, light_foreground: "oklch(0.985 0 0)", dark_foreground: "oklch(0.141 0.005 285.823)")
+        {
+          light: {
+            "--nk-color-focus" => "var(--nk-#{family}-600)",
+            "--nk-color-primary" => "var(--nk-#{family}-600)",
+            "--nk-color-primary-foreground" => light_foreground
+          },
+          dark: {
+            "--nk-color-focus" => "var(--nk-#{family}-500)",
+            "--nk-color-primary" => "var(--nk-#{family}-500)",
+            "--nk-color-primary-foreground" => dark_foreground
+          }
+        }
+      end
+
+      def neutral_tokens(family)
+        {
+          light: {
+            "--nk-color-border" => "var(--nk-#{family}-200)",
+            "--nk-color-canvas" => "color-mix(in oklab, var(--nk-#{family}-50) 47%, var(--nk-white))",
+            "--nk-color-elevated" => "var(--nk-#{family}-50)",
+            "--nk-color-foreground" => "var(--nk-#{family}-900)",
+            "--nk-color-muted" => "var(--nk-#{family}-100)",
+            "--nk-color-muted-foreground" => "var(--nk-#{family}-500)",
+            "--nk-color-neutral" => "var(--nk-#{family}-500)",
+            "--nk-color-neutral-content" => "var(--nk-#{family}-700)",
+            "--nk-color-surface" => "var(--nk-white)"
+          },
+          dark: {
+            "--nk-color-border" => "var(--nk-#{family}-800)",
+            "--nk-color-canvas" => "var(--nk-#{family}-950)",
+            "--nk-color-elevated" => "var(--nk-#{family}-900)",
+            "--nk-color-foreground" => "var(--nk-#{family}-100)",
+            "--nk-color-muted" => "var(--nk-#{family}-800)",
+            "--nk-color-muted-foreground" => "var(--nk-#{family}-400)",
+            "--nk-color-neutral" => "var(--nk-#{family}-400)",
+            "--nk-color-neutral-content" => "var(--nk-#{family}-200)",
+            "--nk-color-surface" => "color-mix(in oklab, var(--nk-#{family}-950) 45%, var(--nk-#{family}-900))"
+          }
+        }
+      end
+
       def deep_freeze(value)
         case value
         when Hash
@@ -148,138 +190,17 @@ module Gallery
 
     TOKEN_MAPS = deep_freeze(
       accent: {
-        blue: {
-          light: {
-            "--nk-color-focus" => "var(--nk-blue-600)",
-            "--nk-color-primary" => "var(--nk-blue-600)",
-            "--nk-color-primary-foreground" => "oklch(0.985 0 0)"
-          },
-          dark: {
-            "--nk-color-focus" => "var(--nk-blue-500)",
-            "--nk-color-primary" => "var(--nk-blue-500)",
-            "--nk-color-primary-foreground" => "oklch(0.141 0.005 285.823)"
-          }
-        },
-        indigo: {
-          light: {
-            "--nk-color-focus" => "var(--nk-indigo-600)",
-            "--nk-color-primary" => "var(--nk-indigo-600)",
-            "--nk-color-primary-foreground" => "oklch(0.985 0 0)"
-          },
-          dark: {
-            "--nk-color-focus" => "var(--nk-indigo-500)",
-            "--nk-color-primary" => "var(--nk-indigo-500)",
-            "--nk-color-primary-foreground" => "oklch(0.141 0.005 285.823)"
-          }
-        },
-        violet: {
-          light: {
-            "--nk-color-focus" => "var(--nk-violet-600)",
-            "--nk-color-primary" => "var(--nk-violet-600)",
-            "--nk-color-primary-foreground" => "oklch(0.985 0 0)"
-          },
-          dark: {
-            "--nk-color-focus" => "var(--nk-violet-500)",
-            "--nk-color-primary" => "var(--nk-violet-500)",
-            "--nk-color-primary-foreground" => "oklch(0.141 0.005 285.823)"
-          }
-        },
-        pink: {
-          light: {
-            "--nk-color-focus" => "var(--nk-pink-600)",
-            "--nk-color-primary" => "var(--nk-pink-600)",
-            "--nk-color-primary-foreground" => "oklch(0.985 0 0)"
-          },
-          dark: {
-            "--nk-color-focus" => "var(--nk-pink-500)",
-            "--nk-color-primary" => "var(--nk-pink-500)",
-            "--nk-color-primary-foreground" => "oklch(0.141 0.005 285.823)"
-          }
-        },
-        rose: {
-          light: {
-            "--nk-color-focus" => "var(--nk-rose-600)",
-            "--nk-color-primary" => "var(--nk-rose-600)",
-            "--nk-color-primary-foreground" => "oklch(0.985 0 0)"
-          },
-          dark: {
-            "--nk-color-focus" => "var(--nk-rose-500)",
-            "--nk-color-primary" => "var(--nk-rose-500)",
-            "--nk-color-primary-foreground" => "oklch(0.141 0.005 285.823)"
-          }
-        },
-        orange: {
-          light: {
-            "--nk-color-focus" => "var(--nk-orange-600)",
-            "--nk-color-primary" => "var(--nk-orange-600)",
-            "--nk-color-primary-foreground" => "oklch(0.141 0.005 285.823)"
-          },
-          dark: {
-            "--nk-color-focus" => "var(--nk-orange-500)",
-            "--nk-color-primary" => "var(--nk-orange-500)",
-            "--nk-color-primary-foreground" => "oklch(0.141 0.005 285.823)"
-          }
-        },
-        amber: {
-          light: {
-            "--nk-color-focus" => "var(--nk-amber-600)",
-            "--nk-color-primary" => "var(--nk-amber-600)",
-            "--nk-color-primary-foreground" => "oklch(0.21 0.006 285.885)"
-          },
-          dark: {
-            "--nk-color-focus" => "var(--nk-amber-500)",
-            "--nk-color-primary" => "var(--nk-amber-500)",
-            "--nk-color-primary-foreground" => "oklch(0.141 0.005 285.823)"
-          }
-        },
-        yellow: {
-          light: {
-            "--nk-color-focus" => "var(--nk-yellow-600)",
-            "--nk-color-primary" => "var(--nk-yellow-600)",
-            "--nk-color-primary-foreground" => "oklch(0.141 0.005 285.823)"
-          },
-          dark: {
-            "--nk-color-focus" => "var(--nk-yellow-500)",
-            "--nk-color-primary" => "var(--nk-yellow-500)",
-            "--nk-color-primary-foreground" => "oklch(0.141 0.005 285.823)"
-          }
-        },
-        lime: {
-          light: {
-            "--nk-color-focus" => "var(--nk-lime-600)",
-            "--nk-color-primary" => "var(--nk-lime-600)",
-            "--nk-color-primary-foreground" => "oklch(0.141 0.005 285.823)"
-          },
-          dark: {
-            "--nk-color-focus" => "var(--nk-lime-500)",
-            "--nk-color-primary" => "var(--nk-lime-500)",
-            "--nk-color-primary-foreground" => "oklch(0.141 0.005 285.823)"
-          }
-        },
-        emerald: {
-          light: {
-            "--nk-color-focus" => "var(--nk-emerald-600)",
-            "--nk-color-primary" => "var(--nk-emerald-600)",
-            "--nk-color-primary-foreground" => "oklch(0.985 0 0)"
-          },
-          dark: {
-            "--nk-color-focus" => "var(--nk-emerald-500)",
-            "--nk-color-primary" => "var(--nk-emerald-500)",
-            "--nk-color-primary-foreground" => "oklch(0.141 0.005 285.823)"
-          }
-        },
-        cyan: {
-          light: {
-            "--nk-color-focus" => "var(--nk-cyan-600)",
-            "--nk-color-primary" => "var(--nk-cyan-600)",
-            "--nk-color-primary-foreground" => "oklch(0.985 0 0)"
-          },
-          dark: {
-            "--nk-color-focus" => "var(--nk-cyan-500)",
-            "--nk-color-primary" => "var(--nk-cyan-500)",
-            "--nk-color-primary-foreground" => "oklch(0.985 0 0)"
-          }
-        },
+        blue: accent_tokens(:blue),
+        indigo: accent_tokens(:indigo),
+        violet: accent_tokens(:violet),
+        pink: accent_tokens(:pink),
+        rose: accent_tokens(:rose),
+        orange: accent_tokens(:orange, light_foreground: "oklch(0.141 0.005 285.823)"),
+        amber: accent_tokens(:amber, light_foreground: "oklch(0.21 0.006 285.885)"),
+        yellow: accent_tokens(:yellow, light_foreground: "oklch(0.141 0.005 285.823)"),
+        lime: accent_tokens(:lime, light_foreground: "oklch(0.141 0.005 285.823)"),
+        emerald: accent_tokens(:emerald),
+        cyan: accent_tokens(:cyan, dark_foreground: "oklch(0.985 0 0)"),
         neutral: {
           light: {
             "--nk-color-focus" => "oklch(0.439 0 0)",
@@ -293,116 +214,7 @@ module Gallery
           }
         }
       },
-      neutral: {
-        slate: {
-          light: {
-            "--nk-color-border" => "var(--nk-slate-200)",
-            "--nk-color-canvas" => "color-mix(in oklab, var(--nk-slate-50) 47%, var(--nk-white))",
-            "--nk-color-elevated" => "var(--nk-slate-50)",
-            "--nk-color-foreground" => "var(--nk-slate-900)",
-            "--nk-color-muted" => "var(--nk-slate-100)",
-            "--nk-color-muted-foreground" => "var(--nk-slate-500)",
-            "--nk-color-neutral" => "var(--nk-slate-500)",
-            "--nk-color-neutral-content" => "var(--nk-slate-700)",
-            "--nk-color-surface" => "var(--nk-white)"
-          },
-          dark: {
-            "--nk-color-border" => "var(--nk-slate-800)",
-            "--nk-color-canvas" => "var(--nk-slate-950)",
-            "--nk-color-elevated" => "var(--nk-slate-900)",
-            "--nk-color-foreground" => "var(--nk-slate-100)",
-            "--nk-color-muted" => "var(--nk-slate-800)",
-            "--nk-color-muted-foreground" => "var(--nk-slate-400)",
-            "--nk-color-neutral" => "var(--nk-slate-400)",
-            "--nk-color-neutral-content" => "var(--nk-slate-200)",
-            "--nk-color-surface" => "color-mix(in oklab, var(--nk-slate-950) 45%, var(--nk-slate-900))"
-          }
-        },
-        gray: {
-          light: {
-            "--nk-color-border" => "var(--nk-gray-200)",
-            "--nk-color-canvas" => "color-mix(in oklab, var(--nk-gray-50) 47%, var(--nk-white))",
-            "--nk-color-elevated" => "var(--nk-gray-50)",
-            "--nk-color-foreground" => "var(--nk-gray-900)",
-            "--nk-color-muted" => "var(--nk-gray-100)",
-            "--nk-color-muted-foreground" => "var(--nk-gray-500)",
-            "--nk-color-neutral" => "var(--nk-gray-500)",
-            "--nk-color-neutral-content" => "var(--nk-gray-700)",
-            "--nk-color-surface" => "var(--nk-white)"
-          },
-          dark: {
-            "--nk-color-border" => "var(--nk-gray-800)",
-            "--nk-color-canvas" => "var(--nk-gray-950)",
-            "--nk-color-elevated" => "var(--nk-gray-900)",
-            "--nk-color-foreground" => "var(--nk-gray-100)",
-            "--nk-color-muted" => "var(--nk-gray-800)",
-            "--nk-color-muted-foreground" => "var(--nk-gray-400)",
-            "--nk-color-neutral" => "var(--nk-gray-400)",
-            "--nk-color-neutral-content" => "var(--nk-gray-200)",
-            "--nk-color-surface" => "color-mix(in oklab, var(--nk-gray-950) 45%, var(--nk-gray-900))"
-          }
-        },
-        zinc: {
-          light: BASELINES.fetch(:light).slice(*%w[
-            --nk-color-border --nk-color-canvas --nk-color-elevated --nk-color-foreground
-            --nk-color-muted --nk-color-muted-foreground --nk-color-neutral
-            --nk-color-neutral-content --nk-color-surface
-          ]),
-          dark: BASELINES.fetch(:dark).slice(*%w[
-            --nk-color-border --nk-color-canvas --nk-color-elevated --nk-color-foreground
-            --nk-color-muted --nk-color-muted-foreground --nk-color-neutral
-            --nk-color-neutral-content --nk-color-surface
-          ])
-        },
-        neutral: {
-          light: {
-            "--nk-color-border" => "var(--nk-neutral-200)",
-            "--nk-color-canvas" => "color-mix(in oklab, var(--nk-neutral-50) 47%, var(--nk-white))",
-            "--nk-color-elevated" => "var(--nk-neutral-50)",
-            "--nk-color-foreground" => "var(--nk-neutral-900)",
-            "--nk-color-muted" => "var(--nk-neutral-100)",
-            "--nk-color-muted-foreground" => "var(--nk-neutral-500)",
-            "--nk-color-neutral" => "var(--nk-neutral-500)",
-            "--nk-color-neutral-content" => "var(--nk-neutral-700)",
-            "--nk-color-surface" => "var(--nk-white)"
-          },
-          dark: {
-            "--nk-color-border" => "var(--nk-neutral-800)",
-            "--nk-color-canvas" => "var(--nk-neutral-950)",
-            "--nk-color-elevated" => "var(--nk-neutral-900)",
-            "--nk-color-foreground" => "var(--nk-neutral-100)",
-            "--nk-color-muted" => "var(--nk-neutral-800)",
-            "--nk-color-muted-foreground" => "var(--nk-neutral-400)",
-            "--nk-color-neutral" => "var(--nk-neutral-400)",
-            "--nk-color-neutral-content" => "var(--nk-neutral-200)",
-            "--nk-color-surface" => "color-mix(in oklab, var(--nk-neutral-950) 45%, var(--nk-neutral-900))"
-          }
-        },
-        stone: {
-          light: {
-            "--nk-color-border" => "var(--nk-stone-200)",
-            "--nk-color-canvas" => "color-mix(in oklab, var(--nk-stone-50) 47%, var(--nk-white))",
-            "--nk-color-elevated" => "var(--nk-stone-50)",
-            "--nk-color-foreground" => "var(--nk-stone-900)",
-            "--nk-color-muted" => "var(--nk-stone-100)",
-            "--nk-color-muted-foreground" => "var(--nk-stone-500)",
-            "--nk-color-neutral" => "var(--nk-stone-500)",
-            "--nk-color-neutral-content" => "var(--nk-stone-700)",
-            "--nk-color-surface" => "var(--nk-white)"
-          },
-          dark: {
-            "--nk-color-border" => "var(--nk-stone-800)",
-            "--nk-color-canvas" => "var(--nk-stone-950)",
-            "--nk-color-elevated" => "var(--nk-stone-900)",
-            "--nk-color-foreground" => "var(--nk-stone-100)",
-            "--nk-color-muted" => "var(--nk-stone-800)",
-            "--nk-color-muted-foreground" => "var(--nk-stone-400)",
-            "--nk-color-neutral" => "var(--nk-stone-400)",
-            "--nk-color-neutral-content" => "var(--nk-stone-200)",
-            "--nk-color-surface" => "color-mix(in oklab, var(--nk-stone-950) 45%, var(--nk-stone-900))"
-          }
-        }
-      },
+      neutral: CHOICES.fetch(:neutral).to_h { |family| [ family, neutral_tokens(family) ] },
       radius: {
         none: {
           shared: {
@@ -479,6 +291,7 @@ module Gallery
         end
       end
 
+      @brand_ramp = BrandRamp.new(values[:accent]) if values[:accent].is_a?(String)
       super(**values)
     end
 
@@ -486,9 +299,7 @@ module Gallery
       accent.is_a?(String)
     end
 
-    def brand_ramp
-      BrandRamp.new(accent) if brand?
-    end
+    attr_reader :brand_ramp
 
     def query_parameters
       {

@@ -36,7 +36,7 @@ module NitroKit
       raise ArgumentError, "SettingsLayout accepts exactly one navigation region" if @navigation_declared
       raise ArgumentError, "SettingsLayout navigation requires a block" unless declarations
 
-      @label = validate_text!(:label, label)
+      @label = validate_text!("SettingsLayout label", label)
       @navigation_declared = true
       collect_items(&declarations)
       nil
@@ -53,8 +53,8 @@ module NitroKit
       desperately_need_a_class: nil
     )
       ensure_phase!(:navigation, :item)
-      text = validate_text!(:text, text)
-      href = validate_text!(:href, href)
+      text = validate_text!("SettingsLayout text", text)
+      href = validate_text!("SettingsLayout href", href)
       icon = item_icon(icon)
       current = validate_boolean!(:current, current)
 
@@ -154,12 +154,6 @@ module NitroKit
       end
 
       Icon.new(value, size: :sm)
-    end
-
-    def validate_text!(name, value)
-      return value if value.is_a?(String) && !value.strip.empty?
-
-      raise ArgumentError, "SettingsLayout #{name} must be a non-blank String"
     end
   end
 end

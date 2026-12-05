@@ -13,17 +13,6 @@ module NitroKit
     )
     private_constant :Destination
 
-    module Validation
-      private
-
-      def required_text(name, value)
-        return value if value.is_a?(String) && !value.strip.empty?
-
-        raise ArgumentError, "#{name} must be a non-blank String"
-      end
-    end
-    private_constant :Validation
-
     module Destinations
       def destination(
         label,
@@ -37,8 +26,8 @@ module NitroKit
         ensure_collecting!
 
         @destinations << Destination.new(
-          label: required_text(:label, label),
-          href: required_text(:href, href),
+          label: validate_text!(:label, label),
+          href: validate_text!(:href, href),
           description: validate_optional_text!(:description, description),
           html:,
           aria:,
@@ -50,11 +39,9 @@ module NitroKit
     end
     private_constant :Destinations
 
-    include Validation
     include Destinations
 
     class Results < Component
-      include Validation
       include Destinations
 
       def initialize(
@@ -164,12 +151,12 @@ module NitroKit
       desperately_need_a_class: nil
     )
       @identifier = validate_id!("CommandPalette id:", id)
-      @label = required_text(:label, label)
-      @placeholder = required_text(:placeholder, placeholder)
-      @empty_text = required_text(:empty_text, empty_text)
-      @close_label = required_text(:close_label, close_label)
+      @label = validate_text!(:label, label)
+      @placeholder = validate_text!(:placeholder, placeholder)
+      @empty_text = validate_text!(:empty_text, empty_text)
+      @close_label = validate_text!(:close_label, close_label)
       @shortcut = validate_boolean!(:shortcut, shortcut)
-      @shortcut_label = required_text(:shortcut_label, shortcut_label)
+      @shortcut_label = validate_text!(:shortcut_label, shortcut_label)
       @search_url = validate_optional_text!(:search_url, search_url)
       @destinations = []
 

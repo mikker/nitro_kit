@@ -60,13 +60,13 @@ module NitroKit
     )
       @identifier = validate_id!("Dropzone id", id)
       @name = validate_text!("Dropzone name", name)
-      @label = required_text(:label, label)
-      @description = optional_text(:description, description)
+      @label = validate_text!(:label, label)
+      @description = validate_optional_text!(:description, description)
       @presentation = validate_choice!(:presentation, presentation, PRESENTATIONS)
       @inline = validate_boolean!(:inline, inline)
       @direct_upload = validate_boolean!(:direct_upload, direct_upload)
       @multiple = validate_boolean!(:multiple, multiple)
-      @accept = optional_text(:accept, accept)
+      @accept = validate_optional_text!(:accept, accept)
       @max_files = positive_integer(:max_files, max_files)
       @max_bytes = positive_integer(:max_bytes, max_bytes, allow_nil: true)
       @disabled = validate_boolean!(:disabled, disabled)
@@ -306,18 +306,6 @@ module NitroKit
 
     def direct_upload_routes
       Rails.application.routes.url_helpers
-    end
-
-    def required_text(name, value)
-      return value if value.is_a?(String) && value.present?
-
-      raise ArgumentError, "#{name} must be a non-blank String"
-    end
-
-    def optional_text(name, value)
-      return value if value.nil? || (value.is_a?(String) && value.present?)
-
-      raise ArgumentError, "#{name} must be nil or a non-blank String"
     end
 
     def positive_integer(name, value, allow_nil: false)

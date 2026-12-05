@@ -32,11 +32,11 @@ module NitroKit
       if @sidebar == :collapsed && !@collapsible
         raise ArgumentError, "AppShell sidebar: :collapsed requires collapsible: true"
       end
-      @sidebar_toggle_label = validate_label!(:sidebar_toggle_label, sidebar_toggle_label)
-      @skip_link_label = validate_label!(:skip_link_label, skip_link_label)
-      @open_navigation_label = validate_label!(:open_navigation_label, open_navigation_label)
-      @close_navigation_label = validate_label!(:close_navigation_label, close_navigation_label)
-      @navigation_dialog_label = validate_label!(:navigation_dialog_label, navigation_dialog_label)
+      @sidebar_toggle_label = validate_text!("AppShell sidebar_toggle_label", sidebar_toggle_label)
+      @skip_link_label = validate_text!("AppShell skip_link_label", skip_link_label)
+      @open_navigation_label = validate_text!("AppShell open_navigation_label", open_navigation_label)
+      @close_navigation_label = validate_text!("AppShell close_navigation_label", close_navigation_label)
+      @navigation_dialog_label = validate_text!("AppShell navigation_dialog_label", navigation_dialog_label)
       @regions = REGIONS.to_h { |name| [ name, nil ] }
       @collecting = false
 
@@ -246,12 +246,6 @@ module NitroKit
 
     def main_id
       "#{identifier}-main"
-    end
-
-    def validate_label!(name, value)
-      return value if value.is_a?(String) && !value.strip.empty?
-
-      raise ArgumentError, "AppShell #{name} must be a non-blank String"
     end
   end
 end
