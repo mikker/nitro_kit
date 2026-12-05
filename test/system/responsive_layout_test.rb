@@ -66,6 +66,10 @@ class ResponsiveLayoutTest < ApplicationSystemTestCase
     )
   ].freeze
 
+  # Chrome 158 serializes computed `flex-start`/`flex-end` as their
+  # `flow-start`/`flow-end` aliases; other engines keep the authored keyword.
+  FLEX_ALIGNMENT_ALIASES = { "flow-start" => "flex-start", "flow-end" => "flex-end" }.freeze
+
   test "Grid resolves every fixed breakpoint at its minimum width" do
     visit gallery_component_path("grid")
     assert_selector "#gallery-grid-breakpoints"
@@ -93,8 +97,8 @@ class ResponsiveLayoutTest < ApplicationSystemTestCase
       assert_equal "flex", actual.fetch("display")
       assert_equal expected.direction, actual.fetch("direction"), "at #{expected.width}px"
       assert_in_delta expected.gap, actual.fetch("gap"), 0.01, "at #{expected.width}px"
-      assert_equal expected.alignment, actual.fetch("alignment"), "at #{expected.width}px"
-      assert_equal expected.justification, actual.fetch("justification"), "at #{expected.width}px"
+      assert_equal expected.alignment, flex_keyword(actual.fetch("alignment")), "at #{expected.width}px"
+      assert_equal expected.justification, flex_keyword(actual.fetch("justification")), "at #{expected.width}px"
       assert_equal expected.wrap, actual.fetch("wrap"), "at #{expected.width}px"
     end
 
@@ -148,6 +152,10 @@ class ResponsiveLayoutTest < ApplicationSystemTestCase
         }
       })()
     JAVASCRIPT
+  end
+
+  def flex_keyword(value)
+    FLEX_ALIGNMENT_ALIASES.fetch(value, value)
   end
 
   def flex_state(selector)
