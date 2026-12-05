@@ -32,7 +32,7 @@ class GalleryShellTest < ApplicationSystemTestCase
       "[aria-current='page'][data-state='current']"
 
     find(trigger).click
-    assert_selector destination, count: 3 + Gallery::Catalog.collections.sum { _1.entries.size }
+    assert_selector destination, count: 4 + Gallery::Catalog.collections.sum { _1.entries.size }
     assert_no_selector "#{destination}[hidden]", visible: :all
     find("#{destination}[href='#{gallery_guide_path}']").click
 
