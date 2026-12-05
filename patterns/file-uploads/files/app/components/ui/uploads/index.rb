@@ -173,7 +173,7 @@ module UI
               )
             end
             Dialog(id: "remove_upload_#{upload.id}") do |dialog|
-              dialog.trigger("Remove", label: "Remove #{upload.filename}", size: :sm, variant: :destructive)
+              dialog.trigger("Remove", label: "Remove #{upload.filename}", size: :sm)
               dialog.panel(title: "Remove #{upload.filename}?", description: "This permanently removes the uploaded file.") do
                 Flex(dir: :row, gap: 2, justify: :end, wrap: :wrap) do
                   Button("Cancel", html: { command: "close", commandfor: "#{dialog.id}-panel" })

@@ -6,6 +6,10 @@ Use this pattern when a multi-tenant Rails application must deliver its own doma
 
 Do not use it unchanged for arbitrary HTTP callbacks, internal service-to-service traffic, very high-volume event streams, or payloads containing secrets that should never leave the application. Define a narrow event contract and threat model first.
 
+## Composition checklist
+
+Run the page composition checklist in the installed gem's `docs/patterns/composition.md` (`bundle show nitro_kit`) before calling any adapted route finished: the shell owns the gutter and the `h1`, and endpoint and delivery table rows carry plain View/Inspect actions without row-level destructive triggers. Destructive button treatment appears only in the endpoint `DangerZone`, its confirming Dialog submit, and the dedicated secret-rotation confirmation route. Inspect populated, empty, invalid, failed, retrying, and 390px states.
+
 ## Install and adapt
 
 1. Copy the migration and merge its team and user references with the host schema.

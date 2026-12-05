@@ -6,6 +6,10 @@ Use this pattern when a team-scoped Rails application accepts images that must n
 
 Do not use this unchanged for arbitrary documents, executable files, regulated evidence, or media that requires virus scanning, moderation, or private authenticated delivery. Extend the processing gate before broadening the allowlist.
 
+## Composition checklist
+
+Run the page composition checklist in the installed gem's `docs/patterns/composition.md` (`bundle show nitro_kit`) before calling any adapted route finished: the shell owns the gutter and the `h1`, and upload rows use default-treatment Dialog triggers for Remove rather than destructive buttons. Keep `variant: :destructive` on the confirming "Remove file" submit inside the Dialog, never on repeated row triggers. Inspect populated, empty, failed, rejected, and 390px states.
+
 ## Install and adapt
 
 1. Install Active Storage, add the `image_processing` gem, and configure a durable service plus a Rails-supported image processor.
