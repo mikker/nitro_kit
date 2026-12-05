@@ -1116,6 +1116,7 @@
     [data-nk="app-navigation"] > [data-slot="app-navigation-footer"]
   ) {
     flex: 0 0 auto;
+    min-inline-size: 0;
   }
 
   :where([data-nk="app-navigation"] > [data-slot="app-navigation-header"]) {
@@ -1124,6 +1125,14 @@
     min-block-size: var(--nk-app-shell-topbar-height);
     padding-inline: calc(var(--nk-space) * 6);
     border-block-end: var(--nk-border-width) solid var(--nk-app-shell-border);
+  }
+
+  :where(
+    [data-nk="app-navigation"] > [data-slot="app-navigation-header"] > *,
+    [data-nk="app-navigation"] > [data-slot="app-navigation-footer"] > *
+  ) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   :where([data-nk="app-navigation"] > [data-slot="app-navigation-footer"]) {
@@ -1249,13 +1258,15 @@
 
   :where(
     [data-nk="app-navigation"] [data-slot="app-navigation-item-icon"],
-    [data-nk="app-navigation"] [data-slot="app-navigation-item-icon-end"],
-    [data-nk="app-navigation"] [data-slot="app-navigation-item-badge"]
+    [data-nk="app-navigation"] [data-slot="app-navigation-item-icon-end"]
   ) {
     flex: 0 0 auto;
   }
 
   :where([data-nk="app-navigation"] [data-slot="app-navigation-item-badge"]) {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 40%;
     margin-inline-start: auto;
     font-variant-numeric: tabular-nums;
   }
@@ -1395,6 +1406,32 @@
   :where(
     [data-nk="app-shell"]
       > [data-slot="app-shell-header"]
+      > [data-slot="app-shell-brand"]
+      > [data-slot="app-shell-brand-content"]
+  ) {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :where(
+    [data-nk="app-shell"]
+      > [data-slot="app-shell-header"]
+      > [data-slot="app-shell-brand"]
+      > [data-slot="app-shell-brand-content"]
+      > *
+  ) {
+    display: block;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :where(
+    [data-nk="app-shell"]
+      > [data-slot="app-shell-header"]
       > [data-slot="app-shell-mobile-trigger"],
     [data-nk="app-shell"]
       > [data-slot="app-shell-dialog"]
@@ -1522,7 +1559,8 @@
   }
 
   :where([data-nk="app-shell"][data-layout="topbar"]) {
-    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    grid-template-columns:
+      minmax(0, max-content) minmax(0, 1fr) minmax(0, max-content);
   }
 
   :where(
@@ -1530,6 +1568,7 @@
       > [data-slot="app-shell-sidebar"]
   ) {
     display: contents;
+    overflow: visible;
   }
 
   :where(
@@ -1553,6 +1592,7 @@
       > [data-slot="app-shell-brand"]
   ) {
     grid-column: 1;
+    max-inline-size: var(--nk-app-shell-sidebar-width);
     background: var(--nk-app-shell-background);
     border-inline-end: 0;
   }
@@ -1563,6 +1603,7 @@
       > [data-slot="app-shell-topbar"]
   ) {
     grid-column: 3;
+    max-inline-size: var(--nk-app-shell-sidebar-width);
   }
 
   :where(
@@ -1580,6 +1621,48 @@
   ) {
     flex-direction: row;
     align-items: stretch;
+  }
+
+  :where(
+    [data-nk="app-shell"][data-layout="topbar"]
+      > [data-slot="app-shell-sidebar"]
+      > [data-slot="app-shell-navigation"]
+      > [data-nk="app-navigation"]
+      > [data-slot="app-navigation-header"],
+    [data-nk="app-shell"][data-layout="topbar"]
+      > [data-slot="app-shell-sidebar"]
+      > [data-slot="app-shell-navigation"]
+      > [data-nk="app-navigation"]
+      > [data-slot="app-navigation-footer"]
+  ) {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    max-inline-size: var(--nk-app-shell-sidebar-width);
+    padding-block: 0;
+    padding-inline: calc(var(--nk-space) * 3);
+    border-block: 0;
+  }
+
+  :where(
+    [data-nk="app-shell"][data-layout="topbar"]
+      > [data-slot="app-shell-sidebar"]
+      > [data-slot="app-shell-navigation"]
+      > [data-nk="app-navigation"]
+      > [data-slot="app-navigation-header"]
+      > *,
+    [data-nk="app-shell"][data-layout="topbar"]
+      > [data-slot="app-shell-sidebar"]
+      > [data-slot="app-shell-navigation"]
+      > [data-nk="app-navigation"]
+      > [data-slot="app-navigation-footer"]
+      > *
+  ) {
+    display: block;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   :where(
@@ -1943,8 +2026,10 @@
         > [data-slot="app-shell-header"]
         > [data-slot="app-shell-topbar"]
     ) {
-      flex: 0 0 auto;
+      flex: 0 1 auto;
       order: 1;
+      min-inline-size: 0;
+      max-inline-size: 50%;
     }
 
     :where(
@@ -4199,20 +4284,37 @@
   }
 
   :where([data-nk="control-group"] > [data-nk="button"]) {
-    flex: none;
+    flex: 0 1 auto;
+    min-inline-size: 0;
     box-shadow: none;
   }
 
   :where([data-nk="control-group"] > [data-slot="control-group-addon"]) {
     display: inline-flex;
-    flex: none;
+    flex: 0 1 auto;
     align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 40%;
     padding-inline: calc(var(--nk-space) * 3);
+    overflow: hidden;
     color: var(--nk-color-muted-foreground);
     font-size: var(--nk-text-sm);
+    text-overflow: ellipsis;
     white-space: nowrap;
     background: var(--nk-color-muted);
     border: var(--nk-border-width) solid var(--nk-color-border);
+  }
+
+  /* text-overflow never applies inside a flex container, so text-only addons
+     become blocks centered vertically by line-height to keep a visible ellipsis
+     under pressure. */
+  :where(
+    [data-nk="control-group"] > [data-slot="control-group-addon"]:not(:has(*))
+  ) {
+    display: block;
+    line-height: calc(
+      var(--_nk-control-group-height) - (var(--nk-border-width) * 2)
+    );
   }
 
   :where([data-nk="control-group"] > [data-nk="select"]:first-child > select) {
@@ -5135,6 +5237,7 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
+    max-inline-size: 100%;
     gap: calc(var(--nk-space) * 2);
     margin-block-start: calc(var(--nk-space) * 2);
   }
@@ -6733,7 +6836,8 @@
       > [data-slot="pagination-item"]
   ) {
     display: flex;
-    flex: none;
+    flex: 0 1 auto;
+    max-inline-size: 100%;
   }
 
   :where(
@@ -6808,12 +6912,28 @@
       > [data-slot="pagination-item"]
       > [data-slot="pagination-current"]
   ) {
-    display: inline-grid;
-    place-items: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-inline-size: 100%;
     font-size: var(--nk-text-sm);
     font-weight: var(--nk-font-weight-medium);
     border: var(--nk-border-width) solid var(--nk-color-border);
     border-radius: var(--nk-radius-lg);
+  }
+
+  :where(
+    [data-nk="pagination"]
+      > [data-slot="pagination-list"]
+      > [data-slot="pagination-item"]
+      > [data-slot="pagination-current"]
+      > [data-slot="pagination-current-label"]
+  ) {
+    display: block;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   :where(

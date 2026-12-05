@@ -64,6 +64,32 @@
   :where(
     [data-nk="app-shell"]
       > [data-slot="app-shell-header"]
+      > [data-slot="app-shell-brand"]
+      > [data-slot="app-shell-brand-content"]
+  ) {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :where(
+    [data-nk="app-shell"]
+      > [data-slot="app-shell-header"]
+      > [data-slot="app-shell-brand"]
+      > [data-slot="app-shell-brand-content"]
+      > *
+  ) {
+    display: block;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :where(
+    [data-nk="app-shell"]
+      > [data-slot="app-shell-header"]
       > [data-slot="app-shell-mobile-trigger"],
     [data-nk="app-shell"]
       > [data-slot="app-shell-dialog"]
@@ -191,7 +217,8 @@
   }
 
   :where([data-nk="app-shell"][data-layout="topbar"]) {
-    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    grid-template-columns:
+      minmax(0, max-content) minmax(0, 1fr) minmax(0, max-content);
   }
 
   :where(
@@ -199,6 +226,7 @@
       > [data-slot="app-shell-sidebar"]
   ) {
     display: contents;
+    overflow: visible;
   }
 
   :where(
@@ -222,6 +250,7 @@
       > [data-slot="app-shell-brand"]
   ) {
     grid-column: 1;
+    max-inline-size: var(--nk-app-shell-sidebar-width);
     background: var(--nk-app-shell-background);
     border-inline-end: 0;
   }
@@ -232,6 +261,7 @@
       > [data-slot="app-shell-topbar"]
   ) {
     grid-column: 3;
+    max-inline-size: var(--nk-app-shell-sidebar-width);
   }
 
   :where(
@@ -249,6 +279,48 @@
   ) {
     flex-direction: row;
     align-items: stretch;
+  }
+
+  :where(
+    [data-nk="app-shell"][data-layout="topbar"]
+      > [data-slot="app-shell-sidebar"]
+      > [data-slot="app-shell-navigation"]
+      > [data-nk="app-navigation"]
+      > [data-slot="app-navigation-header"],
+    [data-nk="app-shell"][data-layout="topbar"]
+      > [data-slot="app-shell-sidebar"]
+      > [data-slot="app-shell-navigation"]
+      > [data-nk="app-navigation"]
+      > [data-slot="app-navigation-footer"]
+  ) {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    max-inline-size: var(--nk-app-shell-sidebar-width);
+    padding-block: 0;
+    padding-inline: calc(var(--nk-space) * 3);
+    border-block: 0;
+  }
+
+  :where(
+    [data-nk="app-shell"][data-layout="topbar"]
+      > [data-slot="app-shell-sidebar"]
+      > [data-slot="app-shell-navigation"]
+      > [data-nk="app-navigation"]
+      > [data-slot="app-navigation-header"]
+      > *,
+    [data-nk="app-shell"][data-layout="topbar"]
+      > [data-slot="app-shell-sidebar"]
+      > [data-slot="app-shell-navigation"]
+      > [data-nk="app-navigation"]
+      > [data-slot="app-navigation-footer"]
+      > *
+  ) {
+    display: block;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   :where(
@@ -612,8 +684,10 @@
         > [data-slot="app-shell-header"]
         > [data-slot="app-shell-topbar"]
     ) {
-      flex: 0 0 auto;
+      flex: 0 1 auto;
       order: 1;
+      min-inline-size: 0;
+      max-inline-size: 50%;
     }
 
     :where(

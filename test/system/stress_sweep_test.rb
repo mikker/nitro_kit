@@ -25,12 +25,7 @@ class StressSweepTest < ApplicationSystemTestCase
   # Entries that still break under hostile content because of an open design
   # decision, not a slot bug. Each is reported as a skip with its reason, and
   # the test fails if a listed entry comes back clean so the list stays honest.
-  KNOWN_BREAKAGE = {
-    "app-shell" => "Button labels never wrap or truncate, so a long topbar action is clipped by the shell.",
-    "control-group" => "Addons and Button labels keep their full width, so a long prefix or label pushes the group past the viewport.",
-    "empty-state" => "Button labels never wrap or truncate, so a long action overflows a narrow empty state.",
-    "pagination" => "The item list neither wraps nor scrolls, so many pages or long labels run past the viewport."
-  }.freeze
+  KNOWN_BREAKAGE = {}.freeze
 
   setup { skip "Chrome DevTools emulation coverage" unless chrome? }
 

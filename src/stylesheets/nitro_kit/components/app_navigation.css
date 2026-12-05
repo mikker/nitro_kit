@@ -16,6 +16,7 @@
     [data-nk="app-navigation"] > [data-slot="app-navigation-footer"]
   ) {
     flex: 0 0 auto;
+    min-inline-size: 0;
   }
 
   :where([data-nk="app-navigation"] > [data-slot="app-navigation-header"]) {
@@ -24,6 +25,14 @@
     min-block-size: var(--nk-app-shell-topbar-height);
     padding-inline: calc(var(--nk-space) * 6);
     border-block-end: var(--nk-border-width) solid var(--nk-app-shell-border);
+  }
+
+  :where(
+    [data-nk="app-navigation"] > [data-slot="app-navigation-header"] > *,
+    [data-nk="app-navigation"] > [data-slot="app-navigation-footer"] > *
+  ) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   :where([data-nk="app-navigation"] > [data-slot="app-navigation-footer"]) {
@@ -149,13 +158,15 @@
 
   :where(
     [data-nk="app-navigation"] [data-slot="app-navigation-item-icon"],
-    [data-nk="app-navigation"] [data-slot="app-navigation-item-icon-end"],
-    [data-nk="app-navigation"] [data-slot="app-navigation-item-badge"]
+    [data-nk="app-navigation"] [data-slot="app-navigation-item-icon-end"]
   ) {
     flex: 0 0 auto;
   }
 
   :where([data-nk="app-navigation"] [data-slot="app-navigation-item-badge"]) {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 40%;
     margin-inline-start: auto;
     font-variant-numeric: tabular-nums;
   }

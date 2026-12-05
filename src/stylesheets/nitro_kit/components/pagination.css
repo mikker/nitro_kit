@@ -20,7 +20,8 @@
       > [data-slot="pagination-item"]
   ) {
     display: flex;
-    flex: none;
+    flex: 0 1 auto;
+    max-inline-size: 100%;
   }
 
   :where(
@@ -95,12 +96,28 @@
       > [data-slot="pagination-item"]
       > [data-slot="pagination-current"]
   ) {
-    display: inline-grid;
-    place-items: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-inline-size: 100%;
     font-size: var(--nk-text-sm);
     font-weight: var(--nk-font-weight-medium);
     border: var(--nk-border-width) solid var(--nk-color-border);
     border-radius: var(--nk-radius-lg);
+  }
+
+  :where(
+    [data-nk="pagination"]
+      > [data-slot="pagination-list"]
+      > [data-slot="pagination-item"]
+      > [data-slot="pagination-current"]
+      > [data-slot="pagination-current-label"]
+  ) {
+    display: block;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   :where(

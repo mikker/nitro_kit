@@ -115,20 +115,37 @@
   }
 
   :where([data-nk="control-group"] > [data-nk="button"]) {
-    flex: none;
+    flex: 0 1 auto;
+    min-inline-size: 0;
     box-shadow: none;
   }
 
   :where([data-nk="control-group"] > [data-slot="control-group-addon"]) {
     display: inline-flex;
-    flex: none;
+    flex: 0 1 auto;
     align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 40%;
     padding-inline: calc(var(--nk-space) * 3);
+    overflow: hidden;
     color: var(--nk-color-muted-foreground);
     font-size: var(--nk-text-sm);
+    text-overflow: ellipsis;
     white-space: nowrap;
     background: var(--nk-color-muted);
     border: var(--nk-border-width) solid var(--nk-color-border);
+  }
+
+  /* text-overflow never applies inside a flex container, so text-only addons
+     become blocks centered vertically by line-height to keep a visible ellipsis
+     under pressure. */
+  :where(
+    [data-nk="control-group"] > [data-slot="control-group-addon"]:not(:has(*))
+  ) {
+    display: block;
+    line-height: calc(
+      var(--_nk-control-group-height) - (var(--nk-border-width) * 2)
+    );
   }
 
   :where([data-nk="control-group"] > [data-nk="select"]:first-child > select) {
