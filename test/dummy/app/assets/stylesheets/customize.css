@@ -3,14 +3,6 @@
     width: min(100%, 96rem);
   }
 
-  :where([data-gallery-customizer="header"]) {
-    max-width: 56rem;
-  }
-
-  :where([data-gallery-customizer="header"] > [data-nk="button-group"]) {
-    margin-block-start: 0.75rem;
-  }
-
   :where([data-gallery="customizer-errors"]) {
     margin: 0;
     padding: 0.75rem 1rem;

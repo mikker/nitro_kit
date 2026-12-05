@@ -1104,6 +1104,15 @@
   display: inline-flex;
   align-items: center;
   gap: calc(var(--nk-space) * 2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+:where([data-ui="account-identity"] > :not([data-nk="avatar"])) {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 :where([data-ui="application-logo"]) {

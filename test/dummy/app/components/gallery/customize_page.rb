@@ -67,14 +67,13 @@ module Gallery
     end
 
     def page_header
-      header(data: { gallery: "page-header", gallery_customizer: "header" }) do
-        p(data: { gallery: "eyebrow" }) { "Theme studio · preset v#{ThemePreset::VERSION}" }
-        h1 { "Customize Nitro Kit" }
-        p do
-          "Tune documented public tokens, test them in a real application shell, then copy the generated CSS and Phlex code."
-        end
-
-        render NitroKit::ButtonGroup.new(label: "Preset actions") do |group|
+      render NitroKit::PageHeader.new(
+        eyebrow: "Theme studio · preset v#{ThemePreset::VERSION}",
+        title: "Customize Nitro Kit",
+        description: "Tune documented public tokens, test them in a real application shell, then copy the generated CSS and Phlex code.",
+        data: { gallery: "page-header", gallery_customizer: "header" }
+      ) do |header|
+        header.actions(NitroKit::ButtonGroup.new(label: "Preset actions")) do |group|
           group.button(
             "Reset",
             type: :button,
