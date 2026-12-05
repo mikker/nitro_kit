@@ -316,8 +316,24 @@
       > [data-slot="app-navigation-footer"]
       > *
   ) {
-    display: block;
     min-inline-size: 0;
+  }
+
+  :where(
+    [data-nk="app-shell"][data-layout="topbar"]
+      > [data-slot="app-shell-sidebar"]
+      > [data-slot="app-shell-navigation"]
+      > [data-nk="app-navigation"]
+      > [data-slot="app-navigation-header"]
+      > :not([data-nk]),
+    [data-nk="app-shell"][data-layout="topbar"]
+      > [data-slot="app-shell-sidebar"]
+      > [data-slot="app-shell-navigation"]
+      > [data-nk="app-navigation"]
+      > [data-slot="app-navigation-footer"]
+      > :not([data-nk])
+  ) {
+    display: block;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -696,6 +712,7 @@
         > [data-slot="app-shell-topbar"]:has(> [data-nk="toolbar"])
     ) {
       flex: 1 1 auto;
+      max-inline-size: none;
     }
 
     :where(
