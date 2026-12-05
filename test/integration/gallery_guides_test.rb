@@ -4,16 +4,16 @@ require "test_helper"
 # what this is, the agent guide is the machine entry point (also served as
 # /llms.txt), and the human guide explains how to read the test bed.
 class GalleryGuidesTest < ActionDispatch::IntegrationTest
-  test "the top navigation offers exactly the three audience entry points" do
+  test "the top navigation offers the four entry points" do
     get gallery_root_path
 
     assert_response :success
-    assert_select "#gallery-navigation > [data-slot='app-navigation-body'] > [data-slot='app-navigation-item']", count: 3
+    assert_select "#gallery-navigation > [data-slot='app-navigation-body'] > [data-slot='app-navigation-item']", count: 4
     assert_select "#gallery-navigation a[href='/gallery']", text: "Introduction"
     assert_select "#gallery-navigation a[href='/gallery/agent-guide']", text: "Agent guide"
     assert_select "#gallery-navigation a[href='/gallery/guide']", text: "Human guide"
+    assert_select "#gallery-navigation a[href='/gallery/customize']", text: "Customizer"
     assert_select "[data-gallery='navigation'] a", text: "FAQ", count: 0
-    assert_select "[data-gallery='navigation'] a", text: "Customize", count: 0
   end
 
   test "the introduction frames the gallery and points at each surface" do
@@ -30,6 +30,7 @@ class GalleryGuidesTest < ActionDispatch::IntegrationTest
     assert_select "[data-gallery='introduction'] a[href='https://nitrokit.dev']", text: "nitrokit.dev"
     assert_select "[data-gallery='introduction'] a[href='/gallery/agent-guide']"
     assert_select "[data-gallery='introduction'] a[href='/gallery/guide']"
+    assert_select "[data-gallery='introduction'] a[href='/gallery/customize']"
     assert_select "[data-gallery='introduction'] a[href='/llms.txt']"
   end
 
@@ -110,16 +111,17 @@ class GalleryGuidesTest < ActionDispatch::IntegrationTest
     assert_select "li", text: /Preview shows the rendered example/
     assert_select "a[href='https://nitrokit.dev']", text: "nitrokit.dev"
     assert_select "a[href='https://github.com/mikker/nitro_kit']", minimum: 1
+    assert_select "a[href='/gallery/customize']", text: "Customizer", minimum: 1
     assert_select "a[href='/gallery/agent-guide']", text: "agent guide"
     assert_select "code", text: "--nk-*"
   end
 
-  test "the retired FAQ and customizer routes are gone" do
+  test "the retired FAQ route is gone while the customizer is live" do
     get "/gallery/faq"
     assert_response :not_found
 
     get "/gallery/customize"
-    assert_response :not_found
+    assert_response :success
   end
 
   test "guide markup does not rely on classes or inline styles" do

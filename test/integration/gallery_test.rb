@@ -18,13 +18,13 @@ class GalleryTest < ActionDispatch::IntegrationTest
         "[data-slot='command-palette-trigger-label']", text: "Search gallery…"
       assert_select "input[type='search'][aria-label='Search gallery…'][placeholder='Search destinations…']"
       assert_select "[data-slot='command-palette-destination']",
-        count: 3 + Gallery::Catalog.collections.sum { _1.entries.size }
+        count: 4 + Gallery::Catalog.collections.sum { _1.entries.size }
     end
     assert_select "[data-gallery='main'] div[data-gallery='page'][data-gallery-page='home']"
     assert_select "h1", text: "Nitro Kit"
     assert_select "[data-gallery='introduction'] section", count: 3
     assert_select "[data-gallery='introduction'] h2", text: "What this is"
-    assert_select "[data-gallery='introduction'] h2", text: "Who each surface serves"
+    assert_select "[data-gallery='introduction'] h2", text: "What is in here"
     assert_select "[data-gallery='introduction'] h2", text: "The idea"
   end
 

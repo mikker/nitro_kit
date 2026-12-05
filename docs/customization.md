@@ -354,9 +354,10 @@ daisyUI `night` theme. The same steps apply to any named theme.
 ## Theme customizer
 
 The interactive theme customizer lives at
-[nitrokit.dev/customize](https://nitrokit.dev/customize). It previews accent,
-neutral, radius, density, typography, and appearance choices, then copies the
-changed public tokens.
+[gallery.nitrokit.dev/gallery/customize](https://gallery.nitrokit.dev/gallery/customize).
+It previews accent colors (including custom brand ramps), neutral scales,
+radius, density, typography, shell layout, and appearance choices, then copies
+the changed public tokens.
 
 Paste the CSS into an application-owned stylesheet such as `app/assets/stylesheets/nitro_theme.css`, then load that stylesheet after Nitro Kit and any compiled Tailwind CSS:
 

@@ -112,7 +112,10 @@ module Gallery
           end
         end
         p do
-          plain "See the "
+          plain "Use the "
+          a(href: gallery_customize_path) { "Customizer" }
+          plain " to preview accent colors, custom brand ramps, neutral scales, radii, density, "
+          plain "and typography, then copy the generated CSS. See the "
           a(href: "#{GITHUB_URL}/blob/main/docs/customization.md") { "customization guide" }
           plain " for the full token reference."
         end
@@ -122,6 +125,10 @@ module Gallery
     def elsewhere
       topic("elsewhere", "Where to go next") do
         ul do
+          li do
+            a(href: gallery_customize_path) { "Customizer" }
+            plain ": preview theme tokens and brand ramps, then copy the CSS."
+          end
           li do
             a(href: SITE_URL) { "nitrokit.dev" }
             plain ": overview and quick install."

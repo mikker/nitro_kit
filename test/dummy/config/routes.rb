@@ -19,6 +19,8 @@ Rails.application.routes.draw do
 
     get("agent-guide" => "agent_guides#show", as: :agent_guide)
     get("guide" => "guides#show", as: :guide)
+    get("customize" => "customizations#show", as: :customize)
+    get("customize/brand" => "customizations#brand", as: :customize_brand)
     resource(:button_submission, only: :create)
     resource(:destructive_action, only: :destroy)
     resources(:command_palette_results, only: :index)

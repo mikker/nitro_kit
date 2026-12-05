@@ -45,6 +45,12 @@ module Gallery
               plain "theming works."
             end
             li do
+              plain "The "
+              a(href: gallery_customize_path) { "Customizer" }
+              plain " previews theme tokens and custom brand ramps in a live workspace and exports "
+              plain "copyable CSS."
+            end
+            li do
               plain "Component pages show one component at a time with copyable Ruby examples, "
               plain "its option contract, its patterns, and the system rules."
             end

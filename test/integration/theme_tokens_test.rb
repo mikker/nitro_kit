@@ -54,10 +54,12 @@ class ThemeTokensTest < ActionDispatch::IntegrationTest
     hrefs = css_select("link[rel='stylesheet']").map { |link| link["href"] }
     nitro = hrefs.index { |href| href.include?("nitro_kit") }
     gallery = hrefs.index { |href| href.include?("gallery") }
+    customize = hrefs.index { |href| href.include?("customize") }
 
     assert nitro, "expected the Nitro Kit stylesheet"
     assert gallery, "expected the gallery stylesheet"
+    assert customize, "expected the customizer stylesheet"
     assert_operator nitro, :<, gallery
-    assert_empty hrefs.grep(/customize/)
+    assert_operator nitro, :<, customize
   end
 end

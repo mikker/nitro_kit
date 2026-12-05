@@ -24,7 +24,7 @@ module Gallery
             default: appearance_default,
             nonce: content_security_policy_nonce
           )
-          stylesheet_link_tag("lexxy", "nitro_kit", "gallery", "resource_table", "inset_workspace", data: { turbo_track: "reload" })
+          stylesheet_link_tag("lexxy", "nitro_kit", "gallery", "customize", "resource_table", "inset_workspace", data: { turbo_track: "reload" })
           javascript_importmap_tags
           javascript_import_module_tag("lexxy")
         end
@@ -191,7 +191,8 @@ module Gallery
       [
         { label: "Introduction", path: gallery_root_path, icon: :house },
         { label: "Agent guide", path: gallery_agent_guide_path, icon: :bot },
-        { label: "Human guide", path: gallery_guide_path, icon: :book_open }
+        { label: "Human guide", path: gallery_guide_path, icon: :book_open },
+        { label: "Customizer", path: gallery_customize_path, icon: :palette }
       ]
     end
 

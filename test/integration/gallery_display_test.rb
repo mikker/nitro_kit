@@ -98,7 +98,7 @@ class GalleryDisplayTest < ActionDispatch::IntegrationTest
 
     assert_select "#gallery-color-attribution[data-nk='alert'][data-variant='info']" do
       assert_select "[data-slot='alert-title']", text: "Palette provenance"
-      assert_select "[data-slot='alert-description']", text: /harmonized derivations of the Tailwind CSS v4 palette/
+      assert_select "[data-slot='alert-description']", text: /derived from the Tailwind CSS v4 palette/
     end
 
     families = Gallery::Foundations::ColorsPage::NEUTRAL_FAMILIES +
