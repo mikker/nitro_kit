@@ -1,0 +1,4 @@
+version: 1.0.0
+title: Upgrade a Nitro Kit 1.x application
+summary: Migrate behavior-first by inventorying copied Nitro Kit 1 surfaces, preserving unsupported application behavior, and verifying real wide and narrow workflows.
+tags: [agents, migration, nitro-kit-1, nitro-kit-2, rails, upgrade]

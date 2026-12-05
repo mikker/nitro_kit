@@ -1,0 +1,25 @@
+new_workspace:
+  team: new_workspace
+  started_by: owner
+  invitation_decision: pending
+  invitee_emails: []
+
+ready_for_invitations:
+  team: another_new_workspace
+  started_by: owner
+  branch: company
+  workspace_name: 27 Seagulls
+  team_size: 20
+  invitation_decision: pending
+  invitee_emails: []
+  details_completed_at: <%= 1.minute.ago %>
+
+finished:
+  team: established
+  started_by: owner
+  branch: personal
+  workspace_name: Existing workspace
+  primary_use: projects
+  invitation_decision: pending
+  invitee_emails: []
+  details_completed_at: <%= 1.day.ago %>

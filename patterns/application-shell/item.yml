@@ -1,0 +1,4 @@
+version: 2.1.2
+title: Application shell
+summary: Give every authenticated route one responsive frame, one navigation tree, one page title, and one place for primary actions.
+tags: [application-shell, navigation, responsive, rails, teams]

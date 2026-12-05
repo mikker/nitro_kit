@@ -1,0 +1,4 @@
+version: 1.0.0
+title: Resumable onboarding
+summary: Persist branch-aware workspace setup, resume exact progress, and complete once before entering the application.
+tags: [onboarding, progress, teams, invitations, rails]

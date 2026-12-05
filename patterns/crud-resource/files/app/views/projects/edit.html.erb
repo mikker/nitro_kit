@@ -1,0 +1,19 @@
+<% content_for :title, "Edit #{@project.name}" %>
+<%= render UI::ApplicationShell.new(
+  title: "Edit #{@project.name}",
+  current: :projects,
+  back: {
+    label: "Back to project",
+    href: project_path(@project)
+  },
+  actions: [
+    {
+      label: "Save changes",
+      form: UI::Projects::Form.form_id(@project),
+      type: :submit,
+      variant: :primary
+    }
+  ]
+) do %>
+  <%= render UI::Projects::Form.new(project: @project) %>
+<% end %>

@@ -1,0 +1,4 @@
+version: 1.0.0
+title: Account settings
+summary: Manage profile, preferences, password, browser sessions, and reviewed account deletion.
+tags: [account-settings, profile, security, sessions, preferences, rails]

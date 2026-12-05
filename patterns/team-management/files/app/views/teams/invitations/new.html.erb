@@ -1,0 +1,22 @@
+<% content_for :title, "Invite a teammate" %>
+<%= render UI::ApplicationShell.new(
+  title: "Invite a teammate",
+  current: :team,
+  back: {
+    label: "Back to team",
+    href: team_memberships_path(Current.team)
+  },
+  actions: [
+    {
+      label: "Send invitation",
+      form: UI::Teams::InvitationForm.form_id(@invitation),
+      type: :submit,
+      variant: :primary
+    }
+  ]
+) do %>
+  <%= render UI::Teams::InvitationForm.new(
+    team: Current.team,
+    invitation: @invitation
+  ) %>
+<% end %>

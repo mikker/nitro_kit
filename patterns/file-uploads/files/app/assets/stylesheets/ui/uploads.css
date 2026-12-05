@@ -1,0 +1,133 @@
+@layer nitro-kit.application {
+  :where([data-ui="upload-form"]) {
+    grid-template-columns: minmax(0, var(--nk-content-lg));
+    row-gap: calc(var(--nk-space) * 4);
+  }
+
+  :where(
+    [data-ui="upload-form"] > [data-slot="settings-section-form"],
+    [data-ui="upload-form"] > [data-slot="settings-section-status"]
+  ) {
+    grid-column: 1;
+  }
+
+  :where([data-ui="upload-caption"]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  :where([data-ui="upload-identity"]) {
+    min-inline-size: 15rem;
+    text-align: start;
+  }
+
+  :where([data-ui="upload-thumbnail"]) {
+    flex: 0 0 auto;
+    inline-size: 4rem;
+    block-size: 3rem;
+    border-radius: var(--nk-radius-md);
+  }
+
+  :where([data-ui="upload-placeholder"]) {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    inline-size: 4rem;
+    block-size: 3rem;
+    color: var(--nk-color-muted-foreground);
+    background: var(--nk-color-muted);
+    border-radius: var(--nk-radius-md);
+  }
+
+  :where([data-ui="upload-filename"]) {
+    display: block;
+    max-inline-size: 22rem;
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-ui="upload-failure"]) {
+    display: block;
+    max-inline-size: 22rem;
+    margin-block-start: var(--nk-space);
+    font-weight: normal;
+  }
+
+  @media (max-width: 40rem) {
+    :where([data-ui="upload-optional-column"]) {
+      display: none;
+    }
+
+    :where([data-ui="upload-table"] [data-slot="table-element"]) {
+      display: block;
+    }
+
+    :where([data-ui="upload-table"] [data-slot="table-head"]) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :where(
+      [data-ui="upload-table"] [data-slot="table-body"],
+      [data-ui="upload-table"] [data-slot="table-row"]
+    ) {
+      display: grid;
+    }
+
+    :where([data-ui="upload-table"] [data-slot="table-row"]) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "identity identity"
+        "status actions";
+      gap: calc(var(--nk-space) * 3);
+      padding-block: calc(var(--nk-space) * 4);
+    }
+
+    :where(
+      [data-ui="upload-identity-cell"],
+      [data-ui="upload-status-cell"],
+      [data-ui="upload-actions-cell"]
+    ) {
+      min-block-size: 0;
+      padding: 0;
+    }
+
+    :where([data-ui="upload-identity-cell"]) {
+      grid-area: identity;
+    }
+
+    :where([data-ui="upload-status-cell"]) {
+      grid-area: status;
+      align-self: center;
+      padding-inline-start: calc(4rem + (var(--nk-space) * 3));
+    }
+
+    :where([data-ui="upload-actions-cell"]) {
+      grid-area: actions;
+      justify-self: end;
+    }
+
+    :where([data-ui="upload-actions"] [data-nk="button"]) {
+      min-block-size: var(--nk-control-height-md);
+    }
+
+    :where([data-ui="upload-identity"]) {
+      min-inline-size: 0;
+    }
+
+    :where([data-ui="upload-filename"], [data-ui="upload-failure"]) {
+      max-inline-size: none;
+    }
+  }
+}

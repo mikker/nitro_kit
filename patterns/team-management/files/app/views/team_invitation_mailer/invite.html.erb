@@ -1,0 +1,10 @@
+<h1>Join <%= @invitation.team.name %></h1>
+
+<p>
+  <%= @invitation.invited_by.team_display_name %> invited you to join as
+  <%= @invitation.role.humanize.downcase %>.
+</p>
+
+<p><%= link_to "Accept invitation", @acceptance_url %></p>
+
+<p>This link expires in seven days.</p>

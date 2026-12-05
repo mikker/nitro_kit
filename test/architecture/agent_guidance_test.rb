@@ -12,6 +12,18 @@ class AgentGuidanceTest < ActiveSupport::TestCase
     queryable_collection
     resource_form
   ].freeze
+  FLOW_PATTERNS = %w[
+    account-settings
+    application-shell
+    authentication
+    crud-resource
+    file-uploads
+    nitro-kit-1-upgrade
+    onboarding
+    subscription-billing
+    team-management
+    webhook-deliveries
+  ].freeze
   SKILLS = %w[nitro-kit-hotwire nitro-kit-rails nitro-kit-ui].freeze
 
   test "ships version-matched agent guidance and recipes in the gem" do
@@ -26,6 +38,10 @@ class AgentGuidanceTest < ActiveSupport::TestCase
     assert_includes specification.files, "plugins/nitro-kit/.codex-plugin/plugin.json"
     PATTERNS.each do |pattern|
       assert_includes specification.files, "docs/patterns/#{pattern}.md"
+    end
+    assert_includes specification.files, "patterns/README.md"
+    FLOW_PATTERNS.each do |pattern|
+      assert_includes specification.files, "patterns/#{pattern}/pattern.md"
     end
     SKILLS.each do |skill|
       assert_includes specification.files, "plugins/nitro-kit/skills/#{skill}/SKILL.md"

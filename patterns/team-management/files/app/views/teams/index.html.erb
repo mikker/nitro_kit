@@ -1,0 +1,15 @@
+<% content_for :title, "Teams" %>
+<%= render UI::ApplicationShell.new(
+  title: "Teams",
+  current: :team,
+  actions: [
+    {
+      label: "Create team",
+      form: UI::Teams::Index.form_id(@team),
+      type: :submit,
+      variant: :primary
+    }
+  ]
+) do %>
+  <%= render UI::Teams::Index.new(teams: @teams, team: @team) %>
+<% end %>

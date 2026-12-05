@@ -1,0 +1,4 @@
+version: 1.2.0
+title: Webhook deliveries
+summary: Team-scoped signed webhook endpoints, attempts, bounded retries, replay, and delivery inspection.
+tags: [webhooks, integrations, background-jobs, security, hotwire]

@@ -1,0 +1,22 @@
+<% content_for :title, @membership.user.team_display_name %>
+<%= render UI::ApplicationShell.new(
+  title: @membership.user.team_display_name,
+  current: :team,
+  back: {
+    label: "Back to team",
+    href: team_memberships_path(Current.team)
+  },
+  actions: [
+    {
+      label: "Update role",
+      form: UI::Teams::MemberForm.form_id(@membership),
+      type: :submit,
+      variant: :primary
+    }
+  ]
+) do %>
+  <%= render UI::Teams::MemberForm.new(
+    team: Current.team,
+    membership: @membership
+  ) %>
+<% end %>

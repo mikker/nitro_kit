@@ -1,0 +1,6 @@
+version: 1.8.1
+title: Canonical CRUD resource
+summary: Build a team-scoped resource as one calm Rails workflow with URL-owned queries, one shared form, explicit lifecycle records, and reviewed deletion.
+tags: [admin, crud, forms, hotwire, pagination, rails, teams]
+requires:
+  pagy: ">= 43.0, < 44.0"

@@ -1,0 +1,20 @@
+<% content_for :title, Current.team.name %>
+<% actions = [ { label: "All teams", href: teams_path } ] %>
+<% if Current.team_manager? %>
+  <% actions << {
+    label: "Invite teammate",
+    href: new_team_invitation_path(Current.team),
+    variant: :primary
+  } %>
+<% end %>
+<%= render UI::ApplicationShell.new(
+  title: Current.team.name,
+  current: :team,
+  actions:
+) do %>
+  <%= render UI::Teams::Members.new(
+    team: Current.team,
+    memberships: @memberships,
+    invitations: @invitations
+  ) %>
+<% end %>

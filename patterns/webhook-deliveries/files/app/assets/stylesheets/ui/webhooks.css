@@ -1,0 +1,179 @@
+@layer nitro-kit.application {
+  :where([data-ui="webhook-endpoint-name"], [data-ui="webhook-event-type"]) {
+    display: block;
+    font-weight: var(--nk-font-weight-medium);
+  }
+
+  :where(
+    [data-ui="webhook-endpoints-table"] [data-slot="table-caption"],
+    [data-ui="webhook-deliveries-table"] [data-slot="table-caption"],
+    [data-ui="webhook-attempts-table"] [data-slot="table-caption"]
+  ) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  :where([data-ui="webhook-endpoint-url"], [data-ui="webhook-deliveries-table"] small) {
+    display: block;
+    margin-block-start: var(--nk-space);
+    color: var(--nk-color-muted-foreground);
+    font-weight: normal;
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-ui="webhook-secret"]) {
+    display: grid;
+    gap: calc(var(--nk-space) * 2);
+    max-inline-size: var(--nk-content-lg);
+  }
+
+  :where([data-ui="webhook-secret"] [data-nk="input"]) {
+    font-family: var(--nk-font-mono);
+  }
+
+  :where([data-ui="webhook-payload"]) {
+    display: grid;
+    gap: calc(var(--nk-space) * 2);
+  }
+
+  :where([data-ui="webhook-payload"] h2) {
+    margin: 0;
+    font-size: var(--nk-text-lg);
+  }
+
+  :where([data-ui="webhook-payload"] p) {
+    margin: 0;
+    color: var(--nk-color-muted-foreground);
+  }
+
+  :where([data-ui="webhook-payload"] pre, [data-ui="webhook-response-row"] pre) {
+    max-inline-size: 100%;
+    margin: 0;
+    padding: calc(var(--nk-space) * 4);
+    overflow: auto;
+    color: var(--nk-color-foreground);
+    background: var(--nk-color-muted);
+    border-radius: var(--nk-radius-md);
+    font: inherit;
+    font-family: var(--nk-font-mono);
+    font-size: var(--nk-text-sm);
+    line-height: 1.6;
+  }
+
+  :where([data-ui="webhook-response-row"] summary) {
+    margin-block-end: calc(var(--nk-space) * 2);
+    cursor: pointer;
+    font-weight: var(--nk-font-weight-medium);
+  }
+
+  :where([data-ui="webhook-attempt-request"], [data-ui="webhook-attempt-error"]) {
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-ui="webhook-attempt-error"]) {
+    display: block;
+    margin-block-start: var(--nk-space);
+    color: var(--nk-color-muted-foreground);
+  }
+
+  @media (max-width: 40rem) {
+    :where([data-ui="webhook-optional-column"]) {
+      display: none;
+    }
+
+    :where([data-ui="webhook-attempts-table"] [data-slot="table-element"]) {
+      table-layout: fixed;
+    }
+
+    :where(
+      [data-ui="webhook-endpoints-table"] [data-slot="table-element"],
+      [data-ui="webhook-deliveries-table"] [data-slot="table-element"]
+    ) {
+      display: block;
+    }
+
+    :where(
+      [data-ui="webhook-endpoints-table"] [data-slot="table-head"],
+      [data-ui="webhook-deliveries-table"] [data-slot="table-head"]
+    ) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :where(
+      [data-ui="webhook-endpoints-table"] [data-slot="table-body"],
+      [data-ui="webhook-endpoints-table"] [data-slot="table-row"],
+      [data-ui="webhook-deliveries-table"] [data-slot="table-body"],
+      [data-ui="webhook-deliveries-table"] [data-slot="table-row"]
+    ) {
+      display: grid;
+    }
+
+    :where(
+      [data-ui="webhook-endpoints-table"] [data-slot="table-row"],
+      [data-ui="webhook-deliveries-table"] [data-slot="table-row"]
+    ) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "identity identity"
+        "status actions";
+      gap: calc(var(--nk-space) * 3);
+      padding-block: calc(var(--nk-space) * 4);
+    }
+
+    :where(
+      [data-ui="webhook-identity-cell"],
+      [data-ui="webhook-status-cell"],
+      [data-ui="webhook-actions-cell"]
+    ) {
+      min-block-size: 0;
+      padding: 0;
+    }
+
+    :where([data-ui="webhook-identity-cell"]) {
+      grid-area: identity;
+    }
+
+    :where([data-ui="webhook-status-cell"]) {
+      grid-area: status;
+      align-self: center;
+    }
+
+    :where([data-ui="webhook-actions-cell"]) {
+      grid-area: actions;
+      justify-self: end;
+    }
+
+    :where([data-ui="webhook-actions-cell"] [data-nk="button"]) {
+      min-block-size: var(--nk-control-height-md);
+    }
+
+    :where(
+      [data-ui="webhook-endpoints-table"] [data-slot="table-header"],
+      [data-ui="webhook-endpoints-table"] [data-slot="table-cell"],
+      [data-ui="webhook-deliveries-table"] [data-slot="table-header"],
+      [data-ui="webhook-deliveries-table"] [data-slot="table-cell"],
+      [data-ui="webhook-attempts-table"] [data-slot="table-header"],
+      [data-ui="webhook-attempts-table"] [data-slot="table-cell"]
+    ) {
+      overflow-wrap: anywhere;
+    }
+
+    :where([data-ui="webhook-attempts-table"] [data-slot="table-header"]:nth-child(4),
+      [data-ui="webhook-attempts-table"] [data-slot="table-cell"]:nth-child(4)) {
+      display: none;
+    }
+  }
+}

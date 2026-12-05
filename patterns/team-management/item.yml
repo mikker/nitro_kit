@@ -1,0 +1,4 @@
+version: 1.4.0
+title: Team management
+summary: Grow a personal workspace into team membership and invitations while keeping roles explicit, ownership safe, and every query scoped to the current team.
+tags: [authentication, authorization, saas, teams, users]

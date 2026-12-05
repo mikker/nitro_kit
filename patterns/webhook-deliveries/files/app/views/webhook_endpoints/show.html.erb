@@ -1,0 +1,7 @@
+<%= render UI::Webhooks::Endpoint.new(
+  endpoint: @endpoint,
+  deliveries: @deliveries,
+  revealed_secret: @revealed_secret,
+  notice: flash[:notice],
+  alert: flash[:alert]
+) %>

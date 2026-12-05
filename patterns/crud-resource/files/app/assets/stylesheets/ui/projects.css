@@ -1,0 +1,4 @@
+/* Table owns horizontal scrolling; record names keep their secondary line. */
+:where([data-ui="projects-table"] tbody [data-projects-column="name"] > *) {
+  display: block;
+}

@@ -1,0 +1,4 @@
+version: 1.2.0
+title: Active Storage file uploads
+summary: Accept direct or multipart image uploads, process them asynchronously, and expose authorized lifecycle, retry, removal, and cleanup workflows.
+tags: [uploads, active-storage, direct-upload, images, processing, rails]

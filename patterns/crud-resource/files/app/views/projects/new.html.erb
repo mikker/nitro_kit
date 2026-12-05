@@ -1,0 +1,16 @@
+<% content_for :title, "New project" %>
+<%= render UI::ApplicationShell.new(
+  title: "New project",
+  current: :projects,
+  back: { label: "Back to projects", href: projects_path },
+  actions: [
+    {
+      label: "Create project",
+      form: UI::Projects::Form.form_id(@project),
+      type: :submit,
+      variant: :primary
+    }
+  ]
+) do %>
+  <%= render UI::Projects::Form.new(project: @project) %>
+<% end %>

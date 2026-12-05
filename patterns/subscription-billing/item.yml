@@ -1,0 +1,4 @@
+version: 1.0.0
+title: Subscription billing with Stripe
+summary: Sell subscriptions through Stripe Checkout, synchronize state from verified webhooks, and hand self-service to the Customer Portal.
+tags: [billing, subscriptions, stripe, checkout, webhooks, rails]

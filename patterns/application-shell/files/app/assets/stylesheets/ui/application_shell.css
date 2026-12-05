@@ -1,0 +1,267 @@
+@layer components {
+  :where([data-ui="application-shell"] > [data-slot="app-shell-main"]) {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  :where(
+      [data-ui="application-shell"][data-layout="sidebar"]
+        [data-slot="app-navigation-header"]
+    ) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(var(--nk-space) * 3);
+    padding: calc(var(--nk-space) * 3);
+  }
+
+  :where(
+      [data-ui="application-shell"][data-layout="sidebar"]
+        [data-slot="app-navigation-header"]
+        [data-slot="dropdown-trigger"]
+    ) {
+    justify-content: flex-start;
+    inline-size: 100%;
+  }
+
+  :where(
+      [data-ui="application-shell"]
+        [data-slot="app-navigation-header"]
+        > [data-nk="dropdown"],
+      [data-ui="application-shell"] [data-ui="account-menu"]
+    ) {
+    inline-size: 100%;
+  }
+  :where(
+      [data-ui="application-shell"]
+        [data-ui="account-menu"]
+        > [data-slot="dropdown-trigger"]
+    ) {
+    inline-size: 100%;
+    justify-content: flex-start;
+  }
+  :where(
+      [data-ui="application-shell"]
+        [data-slot="dropdown-trigger"]
+        > [data-slot="button-label"]
+    ) {
+    flex: 1;
+    text-align: start;
+  }
+
+  :where([data-ui="application-shell"] [data-nk="command-palette"]) {
+    inline-size: auto;
+  }
+
+  :where([data-ui="application-shell"] [data-slot="command-palette-search"]) {
+    gap: calc(var(--nk-space) * 3);
+    padding: calc(var(--nk-space) * 3);
+  }
+
+  :where(
+      [data-ui="application-shell"] [data-slot="command-palette-search-icon"]
+    ) {
+    margin-inline-start: 0;
+  }
+
+  :where([data-ui="application-shell"] [data-slot="command-palette-panel"]) {
+    margin-block-start: calc(var(--nk-space) * 8);
+    margin-block-end: auto;
+  }
+
+  :where([data-ui="application-shell"] [data-slot="app-navigation-footer"]) {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--nk-space) * 3);
+  }
+
+  @media (width < 48rem) {
+    :where(
+        [data-ui="application-shell"]
+          > [data-slot="app-shell-header"]:has([data-nk="toolbar"])
+      ) {
+      padding-block: calc(var(--nk-space) * 3);
+    }
+
+    :where([data-ui="application-shell"] [data-nk="toolbar"]) {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    :where([data-ui="application-shell"] [data-slot="toolbar-trailing"]) {
+      margin-inline-start: auto;
+      justify-content: flex-end;
+    }
+  }
+
+  @media (width >= 48rem) {
+    :where(
+        [data-ui="application-shell"][data-layout="topbar"]
+          [data-slot="app-navigation-header"],
+        [data-ui="application-shell"][data-layout="topbar"]
+          [data-slot="app-navigation-footer"]
+      ) {
+      padding: calc(var(--nk-space) * 2) 0;
+      gap: calc(var(--nk-space) * 4);
+      border-block: 0;
+    }
+
+    :where(
+        [data-ui="application-shell"][data-layout="topbar"]
+          [data-nk="app-navigation"]
+      ) {
+      inline-size: 100%;
+      padding-inline: 0;
+    }
+    :where(
+        [data-ui="application-shell"][data-layout="topbar"]
+          [data-ui="account-identity"]
+          > span:not([data-nk="avatar"])
+      ) {
+      display: none;
+    }
+    :where(
+        [data-ui="application-shell"][data-layout="topbar"]
+          [data-slot="app-navigation-body"]
+      ) {
+      gap: calc(var(--nk-space) * 2);
+    }
+
+    :where(
+        [data-ui="application-shell"][data-layout="topbar"]
+          [data-slot="app-navigation-footer"]
+          [data-slot="command-palette-trigger-label"]
+      ) {
+      display: none;
+    }
+  }
+
+  /* Application composition: navigation owns its rail padding, this shell owns
+   the inset, and workspace-content owns the only page gutter. */
+  :where([data-ui="application-shell-content"]) {
+    --page-gutter: calc(var(--nk-space) * 4);
+    padding: var(--page-gutter);
+  }
+  :where(
+      [data-ui="application-shell-content"] > [data-nk="toolbar"],
+      [data-ui="application-shell-description"]
+    ) {
+    margin-block-end: var(--page-gutter);
+  }
+  @media (width >= 48rem) {
+    :where([data-ui="application-shell"]) {
+      --workspace-inset: calc(var(--nk-space) * 3);
+      --nk-app-shell-background: color-mix(
+        in oklab,
+        var(--nk-color-muted) 15%,
+        var(--nk-color-canvas)
+      );
+      --nk-app-shell-sidebar-background: transparent;
+      block-size: 100vh;
+      block-size: 100dvh;
+      padding: var(--workspace-inset);
+      grid-template-rows: auto minmax(0, 1fr);
+      column-gap: 0;
+      overflow: hidden;
+    }
+    :where([data-ui="application-shell"][data-layout="sidebar"]) {
+      padding-inline-start: 0;
+    }
+    :where(
+        [data-ui="application-shell"][data-layout="topbar"]
+          > [data-slot="app-shell-header"]
+          > [data-slot="app-shell-brand"]
+      ) {
+      display: none;
+    }
+    :where(
+        [data-ui="application-shell"][data-layout="topbar"]
+          > [data-slot="app-shell-sidebar"]
+          > [data-slot="app-shell-navigation"]
+      ) {
+      grid-column: 1 / -1;
+      background: transparent;
+      border: 0;
+    }
+    :where(
+        [data-ui="application-shell"][data-layout="topbar"]
+          [data-slot="app-navigation-footer"]
+      ) {
+      flex-direction: row;
+      align-items: center;
+    }
+    :where(
+        [data-ui="application-shell"][data-layout="topbar"]
+          [data-slot="app-navigation-header"]
+          > [data-nk="dropdown"],
+        [data-ui="application-shell"][data-layout="topbar"]
+          [data-ui="account-menu"]
+      ) {
+      inline-size: auto;
+    }
+    :where(
+        [data-ui="application-shell"][data-layout="sidebar"]
+          > [data-slot="app-shell-sidebar"]
+      ) {
+      position: static;
+      block-size: 100%;
+      border: 0;
+    }
+    :where([data-ui="application-shell"] > [data-slot="app-shell-main"]) {
+      background: var(--nk-color-surface);
+      border: var(--nk-border-width) solid var(--nk-color-border);
+      border-radius: var(--nk-radius-xl);
+      box-shadow: var(--nk-shadow-sm);
+    }
+    :where(
+        [data-ui="application-shell"][data-layout="sidebar"]
+          > [data-slot="app-shell-header"]
+          > [data-slot="app-shell-topbar"]
+      ) {
+      padding: calc(var(--nk-space) * 6);
+      background: var(--nk-color-surface);
+      border: var(--nk-border-width) solid var(--nk-color-border);
+      border-block-end: 0;
+      border-radius: var(--nk-radius-xl) var(--nk-radius-xl) 0 0;
+    }
+    :where(
+        [data-ui="application-shell"][data-layout="sidebar"]
+          > [data-slot="app-shell-main"]
+      ) {
+      border-block-start: 0;
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+    :where([data-ui="application-shell-content"]) {
+      --page-gutter: calc(var(--nk-space) * 6);
+    }
+  }
+}
+
+:where([data-ui="account-identity"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--nk-space) * 2);
+}
+
+:where([data-ui="application-logo"]) {
+  flex: none;
+  inline-size: 132px;
+  block-size: auto;
+  object-fit: contain;
+}
+:where([data-theme="dark"] [data-ui="application-logo"]) {
+  filter: invert(1) hue-rotate(180deg);
+}
+@media (prefers-color-scheme: dark) {
+  :where(html:not([data-theme="light"]) [data-ui="application-logo"]) {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}
+
+:where(
+    [data-ui="application-shell"][data-layout="sidebar"]
+      [data-slot="app-navigation-header"]
+      > [data-ui="application-logo"]
+  ) {
+  margin-inline-start: calc(var(--nk-space) * 1.5);
+}

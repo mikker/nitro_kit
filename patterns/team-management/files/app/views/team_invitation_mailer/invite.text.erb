@@ -1,0 +1,7 @@
+Join <%= @invitation.team.name %>
+
+<%= @invitation.invited_by.team_display_name %> invited you to join as <%= @invitation.role.humanize.downcase %>.
+
+Accept the invitation: <%= @acceptance_url %>
+
+This link expires in seven days.

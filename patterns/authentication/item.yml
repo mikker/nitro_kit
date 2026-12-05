@@ -1,0 +1,12 @@
+version: 1.0.0
+title: Authentication and recovery
+summary: Sign-in, email verification, password recovery, and safe return navigation for Rails.
+tags: [authentication, sessions, password-recovery, email-verification, rails]
+variants:
+  - id: centered-card
+    summary: One calm, focused card centered on the page.
+    default: true
+  - id: split-screen
+    summary: Two-column layout pairing the sign-in card with a large brand or image panel.
+  - id: minimal
+    summary: Bare sign-in stripped to the form and an unadorned brand mark.

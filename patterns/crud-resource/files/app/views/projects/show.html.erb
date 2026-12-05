@@ -1,0 +1,28 @@
+<% content_for :title, @project.name %>
+<% archival_action = if @project.archived?
+  {
+    label: "Restore",
+    form: UI::Projects::Show.archival_form_id(@project),
+    type: :submit
+  }
+else
+  {
+    label: "Archive",
+    form: UI::Projects::Show.archival_form_id(@project),
+    type: :submit
+  }
+end %>
+<%= render UI::ApplicationShell.new(
+  title: @project.name,
+  current: :projects,
+  back: { label: "Back to projects", href: projects_path },
+  actions: [
+    { label: "Edit", href: edit_project_path(@project) },
+    archival_action
+  ]
+) do %>
+  <%= render UI::Projects::Show.new(
+    project: @project,
+    events: @events
+  ) %>
+<% end %>

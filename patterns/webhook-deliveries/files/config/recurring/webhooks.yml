@@ -1,0 +1,4 @@
+production:
+  repair_webhook_deliveries:
+    class: WebhookDeliveryRepairJob
+    schedule: every minute

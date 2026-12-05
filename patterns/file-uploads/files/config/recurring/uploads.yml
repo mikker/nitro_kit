@@ -1,0 +1,7 @@
+production:
+  upload_blob_cleanup:
+    class: UploadBlobCleanupJob
+    schedule: every hour at minute 17
+  upload_repair:
+    class: UploadRepairJob
+    schedule: every 10 minutes

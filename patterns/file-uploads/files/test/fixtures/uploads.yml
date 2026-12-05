@@ -1,0 +1,17 @@
+failed_processing:
+  team: analytical_engines
+  user: ada
+  status: failed
+  failure_code: processing_failed
+  attempts_count: 5
+
+rejected_type:
+  team: analytical_engines
+  user: ada
+  status: failed
+  failure_code: unsupported_type
+
+other_team:
+  team: secondary
+  user: ada
+  status: pending

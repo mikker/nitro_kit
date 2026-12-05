@@ -1,0 +1,6 @@
+<%= render UI::Webhooks::Index.new(
+  endpoints: @endpoints,
+  deliveries: @deliveries,
+  notice: flash[:notice],
+  alert: flash[:alert]
+) %>

@@ -25,6 +25,7 @@ Gem::Specification.new do |spec|
       "src/stylesheets/**/*",
       "lib/**/*",
       "docs/**/*",
+      "patterns/**/*",
       "plugins/**/*",
       "plugins/*/.codex-plugin/plugin.json",
       ".agents/plugins/marketplace.json",
