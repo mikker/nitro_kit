@@ -9,13 +9,13 @@ There are no `nk_form_with` helpers or general ERB component bridge.
 
 ## Install
 
-Nitro Kit 2.0.0.beta.3 requires Ruby 4.0.6 or newer. Check the application's
+Nitro Kit 2.0.0 requires Ruby 4.0.6 or newer. Check the application's
 Ruby version first; Bundler refuses to install the gem on an older Ruby.
 
-Pin the current prerelease:
+Add Nitro Kit to your Gemfile:
 
 ```ruby
-gem "nitro_kit", "2.0.0.beta.3"
+gem "nitro_kit", "~> 2.0"
 ```
 
 Use the released gem and commit `Gemfile` with `Gemfile.lock`. Before upgrading,

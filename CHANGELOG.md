@@ -1,5 +1,42 @@
 # Changelog
 
+## 2.0.0
+
+First stable release of Nitro Kit 2: a gem-owned Phlex UI system for Rails with
+plain versioned CSS, typed component contracts, native HTML interactions, and
+10 bundled Rails workflow patterns.
+
+### Added
+
+- Async relation `Combobox` (`src:`, `selected:`, `multiple:`) and pass-through
+  support on `NitroKit::FormBuilder#field(as: :combobox)`.
+- Named theme support via `data-nk-scheme`.
+- All 10 Rails workflow patterns bundled directly in the gem under `patterns/`
+  (application shell, authentication, onboarding, account settings, team
+  management, CRUD resource, subscription billing, file uploads, webhook
+  deliveries, and Nitro Kit 1 upgrade).
+- Interactive theme Customizer with 11-step OKLCH brand colour ramps in the
+  gallery (`/gallery/customize`) and at `nitrokit.dev/customize`.
+- Page composition checklist for coding agents across docs and gallery guides.
+
+### Changed
+
+- Relicensed Nitro Kit under the MIT License.
+- `nitro_kit:doctor` now distinguishes failed, unverified, and optional checks
+  and verifies that Nitro Kit's `nk--*` Stimulus controllers are actually
+  registered.
+- `nitro_kit:install` now honors `--pretend`.
+- Removed Nitro Kit Pro and MCP references across docs, skills, and gallery.
+
+### Fixed
+
+- Resolved layout and truncation edge cases in `AppShell`, `ControlGroup`,
+  `EmptyState`, `Pagination`, and `Button` under narrow viewports and long
+  content.
+- Demoted the row-level Remove trigger in the `file-uploads` pattern to the
+  default button treatment.
+- Balanced `AppNavigation` gutters with classic scrollbars.
+
 ## 2.0.0.beta.3
 
 ### Added

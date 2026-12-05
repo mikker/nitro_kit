@@ -8,16 +8,16 @@
 
 Nitro Kit is an open-source, gem-owned Phlex UI system for Rails, with full
 application workflow patterns bundled in [`patterns/`](patterns/README.md).
-The `2.0.0.beta.3` prerelease is under active testing and is not stable.
+Nitro Kit `2.0.0` is released under the MIT License.
 
 [![RubyGems](https://img.shields.io/gem/v/nitro_kit.svg)](https://rubygems.org/gems/nitro_kit)
 
 ## Install
 
-Pin the prerelease:
+Add Nitro Kit to your `Gemfile`:
 
 ```ruby
-gem "nitro_kit", "2.0.0.beta.3"
+gem "nitro_kit", "~> 2.0"
 ```
 
 ```sh
@@ -54,7 +54,7 @@ its guidance, and draws from the bundled application patterns:
 Add Nitro Kit 2 to this Rails app and use it for the product's application UI.
 
 Set up Nitro Kit before planning or implementing the product:
-- Add and pin the current Nitro Kit 2 prerelease in the Gemfile, run bundle install, run bin/rails generate nitro_kit:install, and run bin/rails nitro_kit:doctor.
+- Add `gem "nitro_kit", "~> 2.0"` to the Gemfile, run bundle install, run bin/rails generate nitro_kit:install, and run bin/rails nitro_kit:doctor.
 - Load the generated project-local Nitro Kit skills and installed, version-matched docs.
 - Browse the bundled patterns under `patterns/` in the installed gem by product workflow, read the relevant `pattern.md` guides and reference files, and state what you will use, adapt, or defer.
 ```
