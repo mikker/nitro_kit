@@ -110,7 +110,6 @@ class GalleryGuidesTest < ActionDispatch::IntegrationTest
     assert_select "li", text: /Preview shows the rendered example/
     assert_select "a[href='https://nitrokit.dev']", text: "nitrokit.dev"
     assert_select "a[href='https://nitrokit.dev/customize']", minimum: 1
-    assert_select "a[href='https://nitrokit.dev/pro']"
     assert_select "a[href='/gallery/agent-guide']", text: "agent guide"
     assert_select "code", text: "--nk-*"
   end

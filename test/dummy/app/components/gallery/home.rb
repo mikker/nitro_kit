@@ -21,7 +21,7 @@ module Gallery
               "on purpose: complete beats curated, because this is what proves the system works."
           end
           p do
-            plain "Human teaching — installation, guides, the theme Customizer, and Nitro Kit Pro — "
+            plain "Human teaching — installation, guides, and the theme Customizer — "
             plain "lives on the documentation site at "
             a(href: HumanGuide::SITE_URL) { "nitrokit.dev" }
             plain ". The gallery enumerates and proves; the site curates and teaches."

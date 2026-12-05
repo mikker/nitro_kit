@@ -14,15 +14,15 @@
   "interface": {
     "displayName": "Nitro Kit",
     "shortDescription": "Build Rails UI with Nitro Kit and Hotwire",
-    "longDescription": "Model conventional Rails resources, compose Nitro Kit components, implement Hotwire interactions from the installed gem version, and use optional catalog guidance when available.",
+    "longDescription": "Model conventional Rails resources, compose Nitro Kit components, implement Hotwire interactions, and adapt bundled application patterns from the installed gem version.",
     "developerName": "Mikkel Malmberg",
     "category": "Developer",
     "capabilities": ["Read", "Write"],
     "websiteURL": "https://nitrokit.dev",
     "defaultPrompt": [
-      "Build this Rails feature on the Nitro Kit Rails path, using relevant catalog guidance when available.",
-      "Build this Rails interface with Nitro Kit components and any relevant catalog guidance available.",
-      "Implement this interaction with Nitro Kit, conventional Hotwire, and relevant catalog guidance when available."
+      "Build this Rails feature on the Nitro Kit Rails path, using relevant bundled patterns from the installed gem.",
+      "Build this Rails interface with Nitro Kit components and any relevant bundled patterns from the installed gem.",
+      "Implement this interaction with Nitro Kit, conventional Hotwire, and relevant bundled patterns from the installed gem."
     ]
   }
 }

@@ -8,7 +8,7 @@ module Gallery
     TITLE = "Human guide".freeze
     INTRO = "The gallery is the exhaustive test bed: every component, every meaningful state, " \
       "proven by the same suite that ships the gem. This page explains how to read it. Guides, " \
-      "tutorials, the theme Customizer, and Nitro Kit Pro live on the documentation site.".freeze
+      "tutorials, and the theme Customizer live on the documentation site.".freeze
 
     def view_template
       div(data: { gallery: "page", gallery_page: "guide" }) do
@@ -138,10 +138,6 @@ module Gallery
           li do
             a(href: "#{SITE_URL}/customize") { "nitrokit.dev/customize" }
             plain " — the theme Customizer and its copyable exports."
-          end
-          li do
-            a(href: "#{SITE_URL}/pro") { "nitrokit.dev/pro" }
-            plain " — Nitro Kit Pro: the application blocks, flows, and templates catalog."
           end
           li do
             plain "The "

@@ -27,17 +27,15 @@ established application outside the requested scope.
     `NITRO_KIT_ROOT/docs/rails_integration.md`. Before wrapping Nitro
     components in ERB `cache` blocks, read its Fragment caching section.
 
-## Discover optional catalog guidance
+## Use bundled application patterns
 
-For greenfield planning or broad product work, check whether Nitro Kit catalog
-or MCP tools are available. When they are, inventory and search by product
-workflow, retrieve the relevant patterns, and state what will be used, adapted,
-or deferred before implementation. When they are not, continue with the
-installed skills, documentation, component contracts, and source. Catalog
-access is optional and must never block the work or be implied in the result.
+For greenfield planning or broad product work, browse
+`NITRO_KIT_ROOT/patterns/README.md` by product workflow, read the relevant
+`pattern.md` guides and reference files under `NITRO_KIT_ROOT/patterns/`, and
+state what will be used, adapted, or deferred before implementation.
 
-For a focused Rails change, use the catalog only when it is already available
-and the task could benefit from a higher-level product pattern.
+For a focused Rails change, consult `NITRO_KIT_ROOT/patterns/` only when the
+task could benefit from a higher-level product pattern.
 
 Never use a Nitro Kit 1.x helper, copied component, controller, or Tailwind
 contract as a substitute for the installed API.

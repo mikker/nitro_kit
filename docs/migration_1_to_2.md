@@ -39,11 +39,13 @@ rather than a moving Git branch.
    when buttons use a distinct shape from inputs and surfaces.
 5. Capture representative wide and narrow screenshots before conversion.
 
-If the Nitro Kit MCP catalog is connected, search it by workflow after this
-inventory — for example `mobile transcript navigation`, `settings form`, or
-`empty query results`. Do not search only for an old component name. MCP can
-deliver complete compositions; the installed gem remains the authority for
-the free component contract.
+After this inventory, review the bundled application patterns under
+`patterns/` in the installed gem (starting with
+`patterns/nitro-kit-1-upgrade/pattern.md` and `patterns/README.md`) by workflow
+— for example `account-settings`, `application-shell`, or `crud-resource` —
+rather than searching only for an old component name. The bundled patterns show
+complete application-owned compositions; the installed gem remains the
+authority for the component contract.
 
 ## Select semantics before atoms
 

@@ -6,11 +6,10 @@
    `2.`.
 2. Choose the project-local Nitro Kit skill matching the task. It will resolve
    and read the installed, version-matched `docs/agent_guide.md`.
-3. For greenfield planning or broad product work, check whether Nitro Kit
-   catalog or MCP tools are available. When available, inventory and search by
-   product workflow, retrieve relevant patterns, and state what will be used,
-   adapted, or deferred. When unavailable, continue with the bundled guidance;
-   catalog access is optional and must never block the work.
+3. For greenfield planning or broad product work, browse the bundled patterns
+   under `patterns/` in the installed gem (`patterns/README.md`) by product
+   workflow, read the relevant `pattern.md` guides and reference files, and
+   state what will be used, adapted, or deferred.
 4. Inspect the application before editing. Preserve established view, asset,
    authentication, and testing conventions unless the task changes them.
 5. For a greenfield application, run `bin/rails generate phlex:install` and use

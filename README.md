@@ -6,8 +6,9 @@
 
 **Audience:** Rails developers evaluating or installing Nitro Kit.
 
-Nitro Kit is a gem-owned Phlex UI system for Rails. The `2.0.0.beta.3` prerelease
-is under active testing and is not stable.
+Nitro Kit is an open-source, gem-owned Phlex UI system for Rails, with full
+application workflow patterns bundled in [`patterns/`](patterns/README.md).
+The `2.0.0.beta.3` prerelease is under active testing and is not stable.
 
 [![RubyGems](https://img.shields.io/gem/v/nitro_kit.svg)](https://rubygems.org/gems/nitro_kit)
 
@@ -38,6 +39,7 @@ Start with:
 - [Browser support](docs/browser_support.md)
 - [Nitro Kit 1.x migration](docs/migration_1_to_2.md)
 - [Coding-agent guide](docs/agent_guide.md)
+- [Application patterns](patterns/README.md)
 
 Nitro Kit targets maintained evergreen browsers from roughly the previous two
 years, with Mobile Safari as a first-class target. See the
@@ -46,7 +48,7 @@ years, with Mobile Safari as a first-class target. See the
 ## Prompting a coding agent
 
 Add this to a product bootstrap prompt so the agent installs Nitro Kit, uses
-its guidance, and discovers optional product patterns when available:
+its guidance, and draws from the bundled application patterns:
 
 ```text
 Add Nitro Kit 2 to this Rails app and use it for the product's application UI.
@@ -54,8 +56,7 @@ Add Nitro Kit 2 to this Rails app and use it for the product's application UI.
 Set up Nitro Kit before planning or implementing the product:
 - Add and pin the current Nitro Kit 2 prerelease in the Gemfile, run bundle install, run bin/rails generate nitro_kit:install, and run bin/rails nitro_kit:doctor.
 - Load the generated project-local Nitro Kit skills and installed, version-matched docs.
-- Check whether Nitro Kit catalog or MCP tools are available. If they are, inventory and search them by product workflow, retrieve relevant patterns, and state what you will use, adapt, or defer.
-- If no catalog is available, continue with the bundled docs and component contracts; catalog access is optional.
+- Browse the bundled patterns under `patterns/` in the installed gem by product workflow, read the relevant `pattern.md` guides and reference files, and state what you will use, adapt, or defer.
 ```
 
 Maintaining Nitro Kit 1? Its frozen documentation remains at
