@@ -9,8 +9,7 @@ module Gallery
     Question = ::Data.define(:slug, :question, :answers)
 
     TITLE = "Agent guide".freeze
-    INTRO = "Everything a coding agent needs to compose Nitro Kit correctly. The gallery " \
-      "enumerates and proves the system; nitrokit.dev teaches it to humans.".freeze
+    INTRO = "Everything a coding agent needs to compose Nitro Kit correctly.".freeze
 
     TOPICS = [
       Topic.new(
@@ -104,13 +103,13 @@ module Gallery
       ),
       Question.new(
         slug: "why-not-html",
-        question: "Why not just write HTML?",
+        question: "Why not write plain HTML?",
         answers: [
-          "You still get HTML, and it stays native: real buttons, real forms, real `details`/`summary`, " \
-            "native dialogs, and Popover menus. The question is only what you author against.",
-          "Raw HTML is a wide-open API: any attribute, any structure, any typo. A component kit needs a " \
-            "narrower contract so markup, accessibility, and styling can be promised to agree. Named " \
-            "slots and content blocks still accept ordinary Phlex content."
+          "You still get native HTML: real buttons, forms, `details`/`summary`, dialogs, and " \
+            "Popover menus. The difference is what you author against.",
+          "Raw HTML accepts any attribute, structure, or typo. A component kit narrows the API " \
+            "so markup, accessibility, and CSS stay aligned. Named slots and content blocks still " \
+            "accept ordinary Phlex content."
         ]
       ),
       Question.new(

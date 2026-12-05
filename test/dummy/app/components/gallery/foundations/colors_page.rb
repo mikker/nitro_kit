@@ -23,7 +23,7 @@ module Gallery
           id: "gallery-color-attribution",
           variant: :info,
           title: "Palette provenance",
-          description: "These scales are harmonized derivations of the Tailwind CSS v4 palette, used under its MIT license—not unchanged copies. Nitro Kit smooths each family’s OKLCH lightness, chroma, and hue while keeping every value imperceptibly close to its Tailwind source."
+          description: "These scales are derived from the Tailwind CSS v4 palette under its MIT license. Nitro Kit smooths each family's OKLCH lightness, chroma, and hue while keeping every value close to its Tailwind source."
         )
 
         example_section(
@@ -49,7 +49,7 @@ module Gallery
         example_section(
           "Color scales",
           slug: "color-scales",
-          description: "Every public family includes all eleven appearance-independent steps. Use 50–200 for tints and surfaces, 400–600 for accents and markers, and 700–950 for content."
+          description: "Every public family includes all eleven appearance-independent steps. Use 50 to 200 for tints and surfaces, 400 to 600 for accents and markers, and 700 to 950 for content."
         ) do
           example("Color families", slug: "color-families", mode: :full_width, scroll: true) do
             COLOR_FAMILIES.each { |family| color_scale(family) }

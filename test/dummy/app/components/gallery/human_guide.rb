@@ -1,14 +1,13 @@
 module Gallery
-  # How a person reads this gallery. Teaching, guides, and the theme Customizer
-  # live on the documentation site; this page only explains the test bed.
+  # How a person reads this gallery.
   class HumanGuide < Phlex::HTML
     include Phlex::Rails::Helpers::Routes
 
     SITE_URL = "https://nitrokit.dev".freeze
+    GITHUB_URL = "https://github.com/mikker/nitro_kit".freeze
     TITLE = "Human guide".freeze
-    INTRO = "The gallery is the exhaustive test bed: every component, every meaningful state, " \
-      "proven by the same suite that ships the gem. This page explains how to read it. Guides, " \
-      "tutorials, and the theme Customizer live on the documentation site.".freeze
+    INTRO = "The gallery tests every component across its states using the same suite that ships " \
+      "the gem. This page explains how to read it.".freeze
 
     def view_template
       div(data: { gallery: "page", gallery_page: "guide" }) do
@@ -33,31 +32,28 @@ module Gallery
     def reading_a_component_page
       topic("component-pages", "Reading a component page") do
         p do
-          plain "Every component has one page, reached from the sidebar. It opens with the "
-          plain "component's purpose, then works through examples: the plain cases first, then "
-          plain "variants, sizes, states, long content, disabled and error cases, and narrow widths."
+          plain "Every component has one page in the sidebar. It starts with the component's "
+          plain "purpose, then shows plain examples followed by variants, sizes, states, long "
+          plain "content, disabled and error cases, and narrow widths."
         end
         ul do
           li { "Preview shows the rendered example in an isolated canvas." }
           li do
-            plain "Responsive shows the same example at fixed device widths, so you can see how it "
-            plain "reflows without resizing your window."
+            plain "Responsive shows the same example at fixed device widths without resizing your window."
           end
           li do
-            plain "Code shows the Ruby that rendered the preview. It is extracted from the executable "
-            plain "source, not retyped, so it is always copyable and always current."
+            plain "Code shows the Ruby that rendered the preview. It is extracted from the live "
+            plain "source, so it stays copyable and current."
           end
           li do
-            plain "The appearance picker in the sidebar switches light, dark, and system. Every "
-            plain "example is expected to hold up in all three."
+            plain "The appearance picker in the sidebar switches light, dark, and system themes."
           end
         end
         p do
-          plain "Below the examples each page repeats three reference sections: the component's "
-          plain "contract, the application patterns it belongs to, and the system rules. They are "
-          plain "there so a coding agent can fetch a single page and compose correctly. People can "
-          plain "read them as the precise version of the prose on "
-          a(href: SITE_URL) { "nitrokit.dev" }
+          plain "Below the examples, each page includes three reference sections: the component's "
+          plain "contract, the application patterns it belongs to, and the system rules. Coding "
+          plain "agents can fetch one page and have everything they need. Full docs live in the "
+          a(href: GITHUB_URL) { "GitHub repository" }
           plain "."
         end
       end
@@ -66,16 +62,14 @@ module Gallery
     def compositions
       topic("compositions", "What the compositions are") do
         p do
-          plain "The Compositions section of the sidebar is not a showcase. Each entry is an "
-          plain "executable composition test: a realistic screen — sign in, billing, a settings "
-          plain "page, a whole application shell — assembled only from Nitro components and run by "
-          plain "the test suite."
+          plain "Each entry under Compositions in the sidebar is an executable test of a full "
+          plain "screen, such as sign in, billing, settings, or an application shell, built from "
+          plain "Nitro components and run by the test suite."
         end
         p do
-          plain "Most compositions have several states listed in their URL, such as empty, loading, "
-          plain "error, dense, and mobile. They exist to prove the components survive real pressure "
-          plain "together, and they double as the most honest example of how much application code "
-          plain "a screen actually takes."
+          plain "Most compositions have states in their URL, such as empty, loading, error, dense, "
+          plain "and mobile. They verify that components hold up together under real content and "
+          plain "show how much application code a screen takes."
         end
       end
     end
@@ -83,11 +77,11 @@ module Gallery
     def theming
       topic("theming", "Theming basics") do
         p do
-          plain "Nitro Kit owns component CSS and its default light and dark themes. Applications "
-          plain "customize by overriding documented "
+          plain "Nitro Kit owns component CSS and its default light and dark themes. Customize it "
+          plain "by overriding documented "
           code { "--nk-*" }
-          plain " custom properties: semantic colors, typography, spacing, radii, borders, focus "
-          plain "geometry, shadows, motion, control heights, content widths, and shell chrome."
+          plain " custom properties for colors, typography, spacing, radii, borders, focus rings, "
+          plain "shadows, motion, control heights, content widths, and shell chrome."
         end
         ul do
           li do
@@ -102,8 +96,7 @@ module Gallery
           li do
             plain "Override globally on "
             code { ":root" }
-            plain ", or scope a subtree by putting the variables on a wrapper element. Nitro "
-            plain "descendants inherit them."
+            plain ", or scope a subtree by setting the variables on a wrapper element."
           end
           li do
             plain "Color tokens need three selectors: light, a "
@@ -115,15 +108,13 @@ module Gallery
           li do
             plain "Variables beginning with "
             code { "--_nk-" }
-            plain " are private component mechanics. Never override them, and never edit the "
-            plain "generated stylesheet."
+            plain " are private component internals. Do not override them or edit the generated stylesheet."
           end
         end
         p do
-          plain "The interactive theme Customizer — pick an accent, neutral, radius, density, font, "
-          plain "and shell, then copy the CSS — lives on the documentation site at "
-          a(href: "#{SITE_URL}/customize") { "nitrokit.dev/customize" }
-          plain "."
+          plain "See the "
+          a(href: "#{GITHUB_URL}/blob/main/docs/customization.md") { "customization guide" }
+          plain " for the full token reference."
         end
       end
     end
@@ -133,18 +124,18 @@ module Gallery
         ul do
           li do
             a(href: SITE_URL) { "nitrokit.dev" }
-            plain " — installation, guides, and the component documentation written for people."
+            plain ": overview and quick install."
           end
           li do
-            a(href: "#{SITE_URL}/customize") { "nitrokit.dev/customize" }
-            plain " — the theme Customizer and its copyable exports."
+            a(href: GITHUB_URL) { "GitHub repository" }
+            plain ": source code, guides, and open-source Rails workflow patterns."
           end
           li do
             plain "The "
             a(href: gallery_agent_guide_path) { "agent guide" }
             plain " and "
             a(href: "/llms.txt") { "/llms.txt" }
-            plain " — the same system, written for coding agents."
+            plain ": the same system written for coding agents."
           end
         end
       end

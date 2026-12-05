@@ -8,7 +8,7 @@ module Gallery
 
     def call(origin: nil)
       [
-        heading("Nitro Kit 2.0 — #{AgentGuide::TITLE}"),
+        heading("Nitro Kit 2.0: #{AgentGuide::TITLE}"),
         AgentGuide::INTRO,
         "Canonical HTML: #{url(origin, "/gallery/agent-guide")}",
         *AgentGuide::TOPICS.flat_map { |topic| topic_lines(topic) },

@@ -165,8 +165,8 @@ module Gallery
           "Placement parents",
           slug: "field-placement-parents",
           description: "A Field owns its label, description, error, and one control, and nothing outside " \
-            "itself. Everything between fields belongs to a parent. FieldGroup — `form.group` on the " \
-            "builder — is the default vertical rhythm owner for bare fields and actions; two bare siblings " \
+            "itself. Everything between fields belongs to a parent. FieldGroup (`form.group` on the " \
+            "builder) is the default vertical rhythm owner for bare fields and actions; two bare siblings " \
             "stack flush. Fieldset provides that rhythm for its direct field, group, and submit children " \
             "while adding native grouping: reach for it when a set of fields needs one shared accessible " \
             "name, and take the legend and description it brings with it. SettingsSection is also " \

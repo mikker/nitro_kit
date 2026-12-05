@@ -56,7 +56,7 @@ module Gallery
           href: "https://github.com/mikker/nitro_kit/releases",
           target: "_blank",
           rel: "noopener",
-          aria: { label: "Nitro Kit #{NitroKit::VERSION} — releases on GitHub" },
+          aria: { label: "Nitro Kit #{NitroKit::VERSION} releases on GitHub" },
           data: { gallery: "brand-version" }
         ) do
           render NitroKit::Badge.new(

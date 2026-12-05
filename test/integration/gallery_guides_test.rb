@@ -26,7 +26,7 @@ class GalleryGuidesTest < ActionDispatch::IntegrationTest
     end
     assert_select "[data-gallery='introduction'][data-nk='typeset']", count: 1
     assert_select "[data-gallery='introduction'] h2", text: "What this is"
-    assert_select "[data-gallery='introduction'] h2", text: "Who each surface serves"
+    assert_select "[data-gallery='introduction'] h2", text: "What is in here"
     assert_select "[data-gallery='introduction'] a[href='https://nitrokit.dev']", text: "nitrokit.dev"
     assert_select "[data-gallery='introduction'] a[href='/gallery/agent-guide']"
     assert_select "[data-gallery='introduction'] a[href='/gallery/guide']"
@@ -81,7 +81,7 @@ class GalleryGuidesTest < ActionDispatch::IntegrationTest
     assert_equal "text/plain", response.media_type
 
     body = response.body
-    assert_includes body, "# Nitro Kit 2.0 — Agent guide"
+    assert_includes body, "# Nitro Kit 2.0: Agent guide"
     assert_includes body, Gallery::AgentGuide::INTRO
     assert_includes body, "## The composition model"
     assert_includes body, "## Why the system refuses things"
@@ -109,7 +109,7 @@ class GalleryGuidesTest < ActionDispatch::IntegrationTest
     assert_select "h2", text: "Theming basics"
     assert_select "li", text: /Preview shows the rendered example/
     assert_select "a[href='https://nitrokit.dev']", text: "nitrokit.dev"
-    assert_select "a[href='https://nitrokit.dev/customize']", minimum: 1
+    assert_select "a[href='https://github.com/mikker/nitro_kit']", minimum: 1
     assert_select "a[href='/gallery/agent-guide']", text: "agent guide"
     assert_select "code", text: "--nk-*"
   end
