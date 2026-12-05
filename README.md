@@ -77,4 +77,4 @@ for integration, collision handling, and upgrade responsibilities.
 
 ## License
 
-Nitro Kit uses the custom [NitroKit License](LICENSE).
+Nitro Kit is available as open source under the terms of the [MIT License](LICENSE).
