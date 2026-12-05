@@ -21,6 +21,8 @@ module NitroKit
       errors: nil,
       options: nil,
       option_tags: nil,
+      src: nil,
+      selected: UNSET,
       include_blank: nil,
       prompt: nil,
       id: nil,
@@ -69,6 +71,8 @@ module NitroKit
       @field_error_messages = Array(errors).compact
       @options = options
       @option_tags = option_tags
+      @src = src
+      @selected = selected
       @include_blank = include_blank
       @prompt = prompt
       @placeholder = placeholder
@@ -102,6 +106,9 @@ module NitroKit
       end
       if @as != :textarea && !(@rows.nil? && @cols.nil? && @wrap.nil?)
         raise ArgumentError, "rows:, cols:, and wrap: require as: :textarea"
+      end
+      if @as != :combobox && (!@src.nil? || !@selected.equal?(UNSET))
+        raise ArgumentError, "src: and selected: require as: :combobox"
       end
       if @as == :radio_group && @field_label == false
         raise ArgumentError, "as: :radio_group requires a legend; pass label: with the group name"
@@ -288,8 +295,11 @@ module NitroKit
           id:,
           name:,
           label: false,
-          options: normalized_options,
-          value: current_value.nil? ? nil : current_value.to_s.presence,
+          options: @options.nil? ? nil : normalized_options,
+          value: combobox_value,
+          src: @src,
+          selected: @selected.equal?(UNSET) ? [] : @selected,
+          multiple: @multiple,
           placeholder: @placeholder,
           include_blank: @include_blank.nil? ? true : @include_blank,
           required: @required,
@@ -301,6 +311,14 @@ module NitroKit
         ),
         :control
       )
+    end
+
+    def combobox_value
+      if @src.nil?
+        current_value.nil? ? nil : current_value.to_s.presence
+      else
+        @explicit_value.equal?(UNSET) ? nil : @explicit_value
+      end
     end
 
     def combobox_control_aria(extra)

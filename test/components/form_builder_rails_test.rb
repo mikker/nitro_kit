@@ -149,6 +149,35 @@ class FormBuilderRailsTest < ActiveSupport::TestCase
     end
   end
 
+  class RemoteComboboxProbe < Phlex::HTML
+    include Phlex::Rails::Helpers::FormWith
+
+    def initialize(multiple: true)
+      @multiple = multiple
+    end
+
+    def view_template
+      registration = Registration.new(role: "designer")
+      registration.errors.add(:role, "must include a valid option")
+
+      form_with(model: registration, url: "/registration", builder: NitroKit::FormBuilder) do |form|
+        form.field(
+          :role,
+          as: :combobox,
+          description: "Search remote roles",
+          src: "/roles",
+          multiple: @multiple,
+          selected: @multiple ? [
+            NitroKit::Choice.new(label: "Developer", value: 1),
+            { label: "Designer", value: 2 }
+          ] : [ { label: "Designer", value: 2 } ],
+          placeholder: "Search roles",
+          required: true
+        )
+      end
+    end
+  end
+
   test "combobox fields keep Rails naming inside ordinary Field anatomy" do
     form = render_form(ComboboxProbe.new)
     field = form.at_css("[data-nk='field'][data-field-type='combobox']")
@@ -172,6 +201,49 @@ class FormBuilderRailsTest < ActiveSupport::TestCase
       "Ships application code",
       combobox.at_css("[data-slot='combobox-option'][data-value='developer'] [data-slot='combobox-option-description']").text
     )
+  end
+
+  test "remote multiple combobox fields forward src, selected, and multiple through Field" do
+    form = render_form(RemoteComboboxProbe.new(multiple: true))
+    field = form.at_css("[data-nk='field'][data-field-type='combobox']")
+    label = field.at_css("[data-slot='field-label']")
+    combobox = field.at_css("[data-slot='field-control'][data-nk='combobox']")
+    input = combobox.at_css("[data-slot='combobox-input']")
+    selections = combobox.at_css("[data-slot='combobox-selections']")
+    chips = selections.css("> [data-slot='combobox-selection']")
+    blank = combobox.at_css("> input[data-slot='combobox-blank']")
+
+    assert_equal "invalid", field["data-state"]
+    assert_equal "Role", label.text
+    assert_equal "registration_role-input", label["for"]
+    assert_equal "/roles", combobox["data-nk--combobox-src-value"]
+    assert combobox.key?("data-nk--combobox-multiple-value")
+    assert_nil combobox.at_css("[data-slot='combobox-native']")
+    assert_equal "registration_role-label", input["aria-labelledby"]
+    assert_equal "registration_role-description registration_role-errors", input["aria-describedby"]
+    assert_equal "true", input["aria-invalid"]
+    assert_equal "Search roles", input["placeholder"]
+    assert_equal "registration[role][]", blank["name"]
+    assert_equal "", blank["value"]
+    assert_equal %w[1 2], chips.map { |chip| chip["data-value"] }
+    assert_equal(
+      [ [ "registration[role][]", "1" ], [ "registration[role][]", "2" ] ],
+      chips.map { |chip| chip.at_css("input[type='hidden']").then { [ _1["name"], _1["value"] ] } }
+    )
+  end
+
+  test "remote single combobox fields ignore the model attribute value and submit one hidden field" do
+    form = render_form(RemoteComboboxProbe.new(multiple: false))
+    combobox = form.at_css("[data-slot='field-control'][data-nk='combobox']")
+    input = combobox.at_css("[data-slot='combobox-input']")
+    value = combobox.at_css("[data-slot='combobox-value']")
+
+    assert_equal "/roles", combobox["data-nk--combobox-src-value"]
+    assert_nil combobox["data-nk--combobox-multiple-value"]
+    assert_nil combobox.at_css("[data-slot='combobox-selections']")
+    assert_equal "Designer", input["value"]
+    assert_equal "registration[role]", value["name"]
+    assert_equal "2", value["value"]
   end
 
   test "builder data and aria always decorate the control" do

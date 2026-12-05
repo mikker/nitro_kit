@@ -91,6 +91,8 @@ NitroKit::Field.new(
   errors: nil,
   options: nil,
   option_tags: nil,
+  src: nil,
+  selected: nil,
   include_blank: nil,
   prompt: nil,
   id: nil,
@@ -128,7 +130,7 @@ NitroKit::Field.new(
 )
 ```
 
-`rows:`, `cols:`, and `wrap:` require `as: :textarea`. Every control keyword is owned by the composed atom; passing one through `control_html:` raises and names the keyword.
+`rows:`, `cols:`, and `wrap:` require `as: :textarea`. `src:` and `selected:` require `as: :combobox`. Every control keyword is owned by the composed atom; passing one through `control_html:` raises and names the keyword.
 
 Field types are `button color date datetime datetime_local email file hidden month number password range rich_text search string tel text time url week select combobox textarea checkbox radio radio_button radio_group switch`. `string` becomes a text input; `datetime` and `datetime_local` become `datetime-local`. `month` and `week` preserve those native input types but add no cross-browser normalization or picker; their ISO format, range, and step rules remain server responsibilities. Use `as: :select` with explicit application-owned options when exact selection matters. `rich_text` captures the host application's installed `rich_text_area` helper and wraps it in `RichTextArea`.
 
@@ -347,7 +349,7 @@ Unknown values or prefixes, duplicate base/prefix tokens, missing base values, b
 - `field`, `fieldset`, and `group`.
 - `dropzone` for native file selection with optional Active Storage direct uploads.
 - `select`, `radio_button`, `check_box`/`checkbox`, and `hidden_field`.
-- `field(:attribute, as: :combobox, options: ...)` for the searchable control inside an ordinary Field. Remote relation pickers render `NitroKit::Combobox` with `src:` directly, naming it through `form.field_name(:attribute_ids, multiple: true)`.
+- `field(:attribute, as: :combobox, options: ...)` for a local searchable control, or `field(:attribute_ids, as: :combobox, src: ..., selected: ..., multiple: true)` for a remote relation picker inside an ordinary Field.
 - `submit` and `button`.
 - Rails-shaped color, date, datetime, email, file, month, number, password, phone/telephone, range, search, text, textarea, time, URL, and week field methods. `month_field` and `week_field` emit the corresponding native types as progressive enhancement and do not replace server-side ISO format, range, or step validation.
 

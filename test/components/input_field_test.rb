@@ -226,6 +226,60 @@ class InputFieldTest < ActiveSupport::TestCase
     assert_equal "Country", node.at_css("[data-slot='combobox-input']")["aria-label"]
   end
 
+  test "remote combobox fields pass src, selected, and multiple and validate mode boundaries" do
+    node = render_node(
+      NitroKit::Field.new(
+        nil,
+        :label_ids,
+        as: :combobox,
+        label: "Labels",
+        description: "Pick one or more labels",
+        src: "/labels",
+        multiple: true,
+        selected: [ { label: "Bug", value: 1 }, { label: "Docs", value: 2 } ]
+      )
+    )
+    control = node.at_css("[data-slot='field-control']")
+
+    assert_equal "combobox", control["data-nk"]
+    assert_equal "/labels", control["data-nk--combobox-src-value"]
+    assert control.key?("data-nk--combobox-multiple-value")
+    assert_equal "label_ids[]", control.at_css("[data-slot='combobox-blank']")["name"]
+    assert_equal(
+      %w[1 2],
+      control.css("[data-slot='combobox-selections'] > [data-slot='combobox-selection']").map { |chip| chip["data-value"] }
+    )
+
+    non_combobox_src = assert_raises(ArgumentError) do
+      NitroKit::Field.new(nil, :email, as: :string, src: "/labels")
+    end
+    assert_match(/src: and selected: require as: :combobox/, non_combobox_src.message)
+
+    non_combobox_selected = assert_raises(ArgumentError) do
+      NitroKit::Field.new(nil, :role, as: :select, selected: [ { label: "Bug", value: 1 } ])
+    end
+    assert_match(/src: and selected: require as: :combobox/, non_combobox_selected.message)
+
+    assert_raises(ArgumentError) do
+      NitroKit::Field.new(nil, :label_ids, as: :combobox, src: "/labels", value: 1).call
+    end
+    assert_raises(ArgumentError) do
+      NitroKit::Field.new(nil, :label_ids, as: :combobox, src: "/labels", options: [ [ "Bug", 1 ] ]).call
+    end
+    assert_raises(ArgumentError) do
+      NitroKit::Field.new(nil, :country, as: :combobox, options: [ [ "Denmark", "dk" ] ], multiple: true).call
+    end
+    assert_raises(ArgumentError) do
+      NitroKit::Field.new(
+        nil,
+        :country,
+        as: :combobox,
+        options: [ [ "Denmark", "dk" ] ],
+        selected: [ { label: "Denmark", value: "dk" } ]
+      ).call
+    end
+  end
+
   test "rich text fields carry the field validation and description wiring" do
     node = render_node(
       NitroKit::Field.new(
