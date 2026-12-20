@@ -236,6 +236,7 @@ class InteractiveComponentsTest < ApplicationSystemTestCase
     root = "#gallery-dropdown-account"
     content = "#{root}-content"
 
+    wait_for_stimulus_controller(root, "nk--dropdown")
     install_dropdown_pointer_listener_counter
 
     open_dropdown_for_listener_test(content, expected_listeners: 1)

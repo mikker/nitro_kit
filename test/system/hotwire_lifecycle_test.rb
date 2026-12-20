@@ -61,7 +61,11 @@ class HotwireLifecycleTest < ApplicationSystemTestCase
     assert_selector "#{panel}:not([open])", visible: :all
 
     click_gallery_navigation_link("Tabs")
+    assert_current_path gallery_component_path("tabs")
+    assert_selector "#gallery-tabs-settings"
+
     click_gallery_navigation_link("Dialog")
+    assert_current_path gallery_component_path("dialog")
     assert_stimulus_controller(root, "nk--dialog")
     execute_script(<<~JAVASCRIPT, trigger)
       const control = document.querySelector(arguments[0]);
@@ -138,13 +142,13 @@ class HotwireLifecycleTest < ApplicationSystemTestCase
   private
 
   def assert_stimulus_controller(selector, identifier)
-    assert_selector selector, count: 1
+    assert_selector "html:not([data-turbo-preview]) #{selector}", count: 1
     wait_until(message: "Expected #{identifier} to be connected at #{selector}") do
       evaluate_script(<<~JAVASCRIPT, selector, identifier)
-        window.Stimulus?.getControllerForElementAndIdentifier(
+        Boolean(window.Stimulus?.getControllerForElementAndIdentifier(
           document.querySelector(arguments[0]),
           arguments[1]
-        ) !== null
+        ))
       JAVASCRIPT
     end
   end

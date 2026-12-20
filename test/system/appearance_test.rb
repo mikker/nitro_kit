@@ -40,14 +40,13 @@ class AppearanceSystemTest < ApplicationSystemTestCase
     assert_equal "dark", evaluate_script("window.__removedAppearancePicker.dataset.state")
 
     within("#gallery-navigation") { click_link("Appearance picker", exact: true) }
-    assert_selector "#gallery-appearance-card-control"
-    reconnected_count = appearance_picker_count
-    assert_synchronized_pickers("light", count: reconnected_count)
+    assert_selector "html:not([data-turbo-preview]) #gallery-appearance-card-control"
+    assert_synchronized_pickers("light", count: picker_count)
 
     browser.navigate.refresh
 
     assert_document_appearance(preference: "light", theme: "light")
-    assert_synchronized_pickers("light", count: reconnected_count)
+    assert_synchronized_pickers("light", count: picker_count)
     assert_no_severe_console_errors
   end
 
