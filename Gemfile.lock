@@ -166,7 +166,7 @@ GEM
     parser (3.3.13.0)
       ast (~> 2.4.1)
       racc
-    phlex (2.4.1)
+    phlex (2.4.2)
       refract (~> 1.0)
       zeitwerk (~> 2.7)
     phlex-rails (2.4.0)
