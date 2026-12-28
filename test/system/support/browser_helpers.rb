@@ -53,6 +53,18 @@ module BrowserHelpers
     within("#gallery-navigation") { click_link(title, exact: true) }
   end
 
+  def assert_stimulus_controller(selector, identifier)
+    assert_selector "html:not([data-turbo-preview]) #{selector}", count: 1
+    wait_until(message: "Expected #{identifier} to be connected at #{selector}") do
+      evaluate_script(<<~JAVASCRIPT, selector, identifier)
+        Boolean(window.Stimulus?.getControllerForElementAndIdentifier(
+          document.querySelector(arguments[0]),
+          arguments[1]
+        ))
+      JAVASCRIPT
+    end
+  end
+
   def assert_focused(selector, **find_options)
     element = find(selector, **find_options)
 
