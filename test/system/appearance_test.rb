@@ -76,11 +76,11 @@ class AppearanceSystemTest < ApplicationSystemTestCase
   end
 
   test "dropdown presentation changes preference and swaps the trigger glyph" do
-    visit_without_saved_preference(gallery_component_path("appearance-picker"))
+    trigger = visit_appearance_dropdown
 
     assert_equal glyph_for("system"), trigger_glyph
 
-    find("#gallery-appearance-dropdown-dropdown-trigger").click
+    trigger.click
     within("#gallery-appearance-dropdown-dropdown-content") do
       find("[data-appearance-preference='dark']").click
     end
@@ -97,12 +97,12 @@ class AppearanceSystemTest < ApplicationSystemTestCase
   end
 
   test "dropdown presentation closes on an outside pointer without selecting a preference" do
-    visit_without_saved_preference(gallery_component_path("appearance-picker"))
+    trigger = visit_appearance_dropdown
 
-    trigger = "#gallery-appearance-dropdown-dropdown-trigger"
     content = "#gallery-appearance-dropdown-dropdown-content"
-    find(trigger).click
+    trigger.click
     assert_selector "#{content}:popover-open"
+    assert_focused "#{content} [data-appearance-preference='light']"
 
     execute_script <<~JAVASCRIPT
       document.querySelector("h1").dispatchEvent(
@@ -216,20 +216,22 @@ class AppearanceSystemTest < ApplicationSystemTestCase
     JAVASCRIPT
   end
 
+  def visit_appearance_dropdown
+    visit_without_saved_preference(gallery_component_path("appearance-picker"))
+    assert_stimulus_controller "#gallery-appearance-dropdown", "nk--appearance"
+    assert_stimulus_controller "#gallery-appearance-dropdown-dropdown", "nk--dropdown"
+    assert_selector "#gallery-appearance-dropdown [data-appearance-preference='system'] [data-nk='icon']", visible: :hidden
+    find("#gallery-appearance-dropdown-dropdown-trigger")
+  end
+
   def trigger_glyph
-    evaluate_script(<<~JAVASCRIPT)
-      document.querySelector(
-        "#gallery-appearance-dropdown [data-nk--appearance-target='trigger'] [data-nk='icon']"
-      ).innerHTML.trim()
-    JAVASCRIPT
+    find("#gallery-appearance-dropdown [data-nk--appearance-target='trigger'] [data-nk='icon']")
+      .evaluate_script("this.innerHTML.trim()")
   end
 
   def glyph_for(preference)
-    evaluate_script(<<~JAVASCRIPT, preference)
-      document.querySelector(
-        `#gallery-appearance-dropdown [data-appearance-preference="${arguments[0]}"] [data-nk="icon"]`
-      ).innerHTML.trim()
-    JAVASCRIPT
+    find("#gallery-appearance-dropdown [data-appearance-preference='#{preference}'] [data-nk='icon']", visible: :all)
+      .evaluate_script("this.innerHTML.trim()")
   end
 
   def assert_document_appearance(preference:, theme:)

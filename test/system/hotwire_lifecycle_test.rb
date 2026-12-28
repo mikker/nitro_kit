@@ -141,18 +141,6 @@ class HotwireLifecycleTest < ApplicationSystemTestCase
 
   private
 
-  def assert_stimulus_controller(selector, identifier)
-    assert_selector "html:not([data-turbo-preview]) #{selector}", count: 1
-    wait_until(message: "Expected #{identifier} to be connected at #{selector}") do
-      evaluate_script(<<~JAVASCRIPT, selector, identifier)
-        Boolean(window.Stimulus?.getControllerForElementAndIdentifier(
-          document.querySelector(arguments[0]),
-          arguments[1]
-        ))
-      JAVASCRIPT
-    end
-  end
-
   def click_tabs_general
     find("#gallery-tabs-settings-general-tab").click
     assert_selector "#gallery-tabs-settings-general-tab[aria-selected='true'][data-state='active']"
